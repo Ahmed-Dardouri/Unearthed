@@ -1,0 +1,303 @@
+﻿Game Design Document (GDD)
+1. Game Overview
+
+
+* 1.1 Core Concept
+   * Underground metroidvania with mystery, exploration, and light horror elements.
+   * Unique selling points:
+      * Unique horror theme that is not explored much in metroidvanias.
+      * True sense of mystery, reward discovery
+      * Use of low lighting to complete darkness for immersion.
+      * Dual wielding and combination of abilities
+
+
+* 1.2 Target Audience
+   * Fans of metroidvanias, exploration-heavy games, atmospheric experiences.
+   * Potential cool speedruns?
+
+
+* 1.4 High-Level Goals
+   * Sense of mystery, thrill of discovery, tension
+   * Allowing creative mechanics
+   * Cool art
+
+
+________________
+
+
+2. Story and Lore
+* 2.1 Main Story
+   * Summary: “A parent ventures into the underground to save their terminally ill child, who was born with a mysterious curse linked to the Lich King’s corruption. The deeper they go, the more they realize the curse is part of a larger, ancient cycle tied to the underground’s malevolent forces”
+   * Events from 2000 years ago:
+“In the wake of a sudden, mysterious rift that split the surface, humanity discovered a sprawling underground realm filled with ancient secrets and untold dangers. Beneath the barren earth lies a labyrinth of diverse ecosystems—glowing crystal caverns, eerie bioluminescent forests, and desolate abandoned tunnels—each bearing traces of a lost world. As miners venture into these depths for precious resources, a brave group of monster hunters emerges to protect them, navigating perilous paths and unearthing cryptic clues about the rift's origin. Separated by a sealed, nearly unscalable chasm, the upper levels offer both refuge and mystery, while the forbidden lower depths hint at an ancient power and lurking terrors waiting to be unleashed.”
+
+
+Tale of the Lich King
+“Thousands of years ago, in a small, isolated village, a boy was born with a single horn protruding from the side of his head. The horn grew slowly over the years, a strange and unsettling mark that set him apart from the others. The villagers, steeped in superstition, whispered that he was cursed—a child touched by the malevolent forces of the underground. Despite his gentle nature and attempts to prove his worth, the boy was shunned, treated as an outcast in the only home he had ever known.
+When a series of calamities struck the village—blighted crops, dying livestock, and a mysterious illness—the elders pointed to the boy as the source of their suffering. They declared him a harbinger of doom, a living omen of the underground’s wrath. Fearful and desperate, the villagers cast him out, driving him into the wilderness with nothing but the clothes on his back.
+Alone and abandoned, the boy wandered until a violent storm forced him to seek shelter in a cave. As he ventured deeper, the ground beneath him crumbled, and he plummeted into a hidden chasm, trapped in the dark, alien depths of the underground.
+
+
+The underground, however, was no ordinary place. It was a realm of mystery and otherworldly forces, a place where the very fabric of reality seemed to twist and reshape those who dwelled within it. Over time, the boy adapted to his harsh environment, but at a terrible cost. The strange energies of the underground warped his body and mind, stripping away his humanity. He became something else—a creature of the shadows, driven by an insatiable curiosity to document the horrors and wonders he encountered. He began to compile a "book" of his discoveries, a grim chronicle of the underground’s secrets.
+One fateful day, he stumbled upon a peculiar object: a shard of ice, cold and glistening with an unnatural light. Unbeknownst to him, this was no ordinary shard. It was an ancient rune, a fragment of immense power that had been twisted and amplified by the underground’s corrupting forces. The moment he touched it, the shard’s energy surged through his veins, freezing his flesh and transforming him into something monstrous. His body became a vessel of ice and death, a cursed being neither alive nor dead. He soon discovered that his touch could spread this curse, bending other creatures to his will and reanimating the dead. With this newfound power, he began to amass an army of the undead, carving out a domain in the depths of the earth.
+He became known as the Lich King, a ruler of ice and death, a being whose power rivaled even the Old Gods—ancient, monstrous entities that lurked in the deepest reaches of the underground. These gods were beings of unimaginable strength and horror, each a force of nature in its own right. The Lich King’s ambition knew no bounds, and he sought to subjugate even these abyssal lords.
+His greatest challenge came in the form of a colossal worm, one of the Old Gods, a creature so vast it had carved entire caverns with its movements and left a sea of bones in its wake. The battle between the Lich King and the worm was cataclysmic, reshaping the underground itself. Desperate and on the brink of defeat, the Lich King unleashed the full power of the ice shard, channeling its energy into a single, devastating blast. The explosion not only obliterated the worm but also tore open a massive rift to the surface world, a scar that would forever change the fate of both realms.
+Exhausted and weakened, the Lich King retreated to his frozen fortress to recover, leaving behind the husk of the worm, which slowly fossilized over time. When the rift first opened, the surface world was thrown into chaos. Terrified by the monstrous creatures that emerged, humanity initially recoiled. But as the years passed, brave miners and hunters ventured into the depths, drawn by the promise of untold riches and ancient secrets. To protect themselves, they used powerful runes to seal the deepest parts of the rift, preventing the horrors below from reaching the surface.
+Yet, the Lich King remains, biding his time in the shadows. His army grows stronger with each passing day, and his thirst for vengeance burns brighter. He has not forgotten the world that once rejected him, and when the time is right, he will rise from the depths with his legions of the undead, ready to unleash his wrath upon humanity and claim the surface as his own.”
+Primordial Origins of the Underground Ecosystem
+Long before the surface teemed with trees, oceans, and animals—before the atmosphere could even sustain life—the true genesis of life occurred deep below the planet’s crust.
+Billions of years ago, far beneath the surface, in an abyss untouched by time or light, life began. Not with simple cells in shallow pools, but in the crushing heat and pressure of the Deep Abyss—a vertical realm tens of kilometers deep, surrounded by molten rock, super-pressurized gases, and unique mineral formations. Here, life evolved not from carbon alone, but from exotic elements and extreme conditions. What resulted was an ecosystem completely alien to the surface world.
+The First Organism
+At the center of this abyss exists a being so ancient, it predates tectonic drift. It is the first spark of life, the primordial entity (name TBD)—a living organism that has survived and adapted for billions of years. Through countless eras of evolution, it has developed abilities that blur the line between biology and sorcery:
+* Shape-shifting form and texture
+* Hyperfast movement and cognition
+* Full control over color, temperature, and molecular density
+* Senses beyond anything known: detecting gravity fluctuations, subatomic motion, and electric fields
+
+This being is not merely alive—it is a god-like sentinel, an apex product of nature's relentless refinement.
+Note: This entity could be a key to the late game or DLC—either as a neutral force, ancient guardian, or a final choice-based interaction.
+The Ecosystem Below
+The creatures of the underground are not offshoots of surface life—they are the originators, with surface life being just one narrow, diluted branch. The abyssal depths host a staggering variety of lifeforms:
+   * Non-carbon-based organisms (e.g., silica-based, metal-fed creatures)
+   * Lifeforms that consume rock, ice, or magma for sustenance
+   * Photosynthesis analogs using bioluminescence or geothermal gradients
+   * Electrogenic creatures that produce electricity like living batteries
+   * Beings that thrive in absolute darkness, extreme heat, or near vacuum
+
+These organisms evolved entirely different survival strategies, such as hibernating for millennia, reproducing through quantum-like fission, or communicating through electromagnetic pulses.
+The Shards
+One such biological anomaly is the Ice Shard—not a crystal, but a colony of microscopic organisms working in unison to manipulate heat:
+They absorb ambient thermal energy and condense it
+This causes the temperature around them to plummet
+The stored energy can later be unleashed explosively or gradually
+The shard cannot grow beyond a few centimeters due to its internal structural limits
+Other shards exist, each representing a different collective adaptation:
+      * Flame Shard – stores kinetic motion and releases it as fire
+      * Gravity Shard – bends localized gravity slightly, used for puzzles/platforming
+      * Pulse Shard – emits shockwaves for attacks or communication
+      * Echo Shard – used in sonar-based navigation
+Some shards are unstable, some radioactive, some alive...
+These shards can be integrated into the gameplay as power-ups, puzzle keys, crafting ingredients, or even lore triggers.
+Evolution of Senses
+Over billions of years, creatures in the abyss developed senses beyond comprehension:
+      * Heat mapping
+      * Bio-electric field detection
+      * Magnetic orientation
+      * Vibration communication
+      * Quantum noise interpretation
+These "extra senses" explain how monsters can sense the player in darkness or track movement silently—mechanics that can increase tension and encourage stealth or clever light usage.
+
+
+      * 2.2 Worldbuilding
+      * History of the underground world (e.g., ancient civilizations, lost ecosystems).
+      * The rift’s origin and its impact on the surface world.
+      * 2.3 Characters
+      * Protagonist (e.g., a monster hunter or miner).
+      * Key NPCs:
+      * Forge master that reshapes artifacts.
+      * Trader that buys unearthed objects
+      * Major bosses and their backstories.
+      * 2.4 Lore Delivery
+      * environmental storytelling, 
+      * journals, 
+      * NPC dialogue, 
+      * Flashbacks.
+      * 2.5 Mystery elements
+      * The rift in the ground
+      * The fossil of ancient god (worm)
+      * Hints of the existence of the lich king:
+      * A strange symbol that appears repeatedly but isn’t explained
+      * Henchmen scattered
+      * Memories of some monsters
+      * Closed paths that need keys
+      * Seal to the lower floors needs a number of items acquired
+      * Certain areas are locked until necessary items are collected
+      * A creature that watches the player but never attacks (the stalker)
+      * Hidden rooms behind breakable walls
+      * Some doors are easily blocked
+      * Some doors are “knowledge locked”. For exp: need full charged blast to open them. Player will get the hint later in the game.
+      * Atmospheric design:  Using visuals, sound, and lighting to create a mood that feels mysterious and immersive:
+      * Dim lighting with flickering torches.
+      * Eerie, ambient soundscapes (e.g., distant whispers, dripping water).
+      * Strange, otherworldly visuals (e.g., glowing fungi, shifting shadows)
+      * Unpredictable encounters
+      * Monsters with weird behaviors or traits (only appear in the dark)
+      * Underground harmless NPC monsters
+      * A sudden environmental hazard (e.g., a cave-in, a flood)
+      * Fragmented lore pieces
+      * Monster memories
+      * NPC suggested myths
+      * Ancient texts
+      * Monster wiki
+      * Unexplained underground forcefield (future dlc solves this?)
+      * Elements that defy physics:
+      * Biomes with impossible geometry (upside down waterfall, floating objects, no gravity)
+      * Sense of danger:
+      * Enemies that are stronger than the player.
+      * Areas that feel oppressive or unsettling, tight, claustrophobic.
+      * Unpredictable enemies: enemies ambush the player from directions or laced he does not anticipate such as: 
+      * from behind where the torch light doesn’t reach
+      * Blend in walls and appear when least expected
+      * Pretend to be statues in ancient runes (gargoyle)
+      * Limited resources:
+      * Limited healing
+      * Limited light battery
+      * Sanity meter (player dies if sanity meter goes to 0)
+      *  Death is punishing (have to go back to retrieve scattered items)
+      * grotesque, otherworldly designs for monsters and environments
+________________
+
+
+3. Core Gameplay Mechanics
+      * 3.1 Exploration
+      * Randomized events, item discovery, and monster locations which change throughout the game.
+      * Helmet light mechanic 
+      * Map system (e.g., fog of war, hidden areas, fast travel points).
+      * 3.2 Combat and platforming
+      * Basic combat mechanics (e.g., attacks, dodging, blocking).
+      * Unique abilities:
+      * sword attack (main ability)
+      * blast ability
+      * ranged projectile
+      * Stick to wall
+      * Light catch: recharges light
+      * Combined abilities:
+      * Grapple + blast = swings the character
+      * Hold sword attack + dash = go through enemies and attack them (samurai cut)
+      * Stick to wall + blast = long dash
+      * Blast down while grounded = high jump
+      * Enemy interactions (e.g., monster behaviors, ecosystems, weaknesses).
+      * 3.3 Progression
+      * Player upgrades:
+      * Relics are unearthed and can be equipped. Some items have predefined slots, some can be held. Number of items held is limited to 2.Items can be upgraded in the forge master shop unlocking new abilities in them. Item upgrades require currency and specific resources.
+      * Relic list:
+      * Sword (main weapon) 
+      * Blaster
+      * Long_range_projectile
+      * Grapple hook
+      * Helmet torch
+      * Monster wiki
+      * Sonar mapper
+      * Cloak
+      * Boots (speed, dash, stick to wall)
+      * Mind reader
+      * Teleportation orbs
+      * Inventory
+      * Map
+      * Ability gating (e.g., new abilities unlock previously inaccessible areas).
+      * Resources:
+      * Gold
+      * Crystals
+      * Herbs
+      * Elemental rocks?
+      * Metal ore?
+      * 3.4 Puzzles and Challenges
+      * Environmental puzzles (e.g., light-based, sound-based, gravity-based).
+      * Platforming challenges (e.g., collapsing platforms, gravity shifts, timed sections).
+________________
+
+
+4. World Design
+      * 4.1 General Map Layout
+      * Overview of the underground world (e.g., biomes, ecosystems, verticality).
+      * Key landmarks (e.g., the rift entrance, the sealed chasm, ancient ruins).
+      * 4.2 Map regions
+      *       * 4.3 Level Design
+      * Room structure (e.g., interconnected rooms, hidden paths, shortcuts).
+      * Biome variety (e.g., glowing crystal caverns, bioluminescent forests, abandoned tunnels).
+      * 4.4 Hidden Areas
+      * Secrets and rewards (e.g., lore fragments, rare resources, powerful upgrades).
+      * How hidden areas are discovered (e.g., environmental clues, special abilities).
+      * 4.5 Future Expansions
+      * Ideas for DLC or updates (e.g., new biomes, bosses, storylines).
+________________
+
+
+5. Enemies and Bosses
+      * 5.1 Enemy Types
+      * Varied enemies for each biome (e.g., small predators, large apex monsters, environmental hazards).
+      * Unique behaviors (e.g., camouflage, pack hunting, sound sensitivity).
+      * 5.2 Boss Design
+      * Major bosses and their themes (e.g., a giant worm that burrows through walls, a bioluminescent predator that hunts in the dark).
+      * Boss mechanics (e.g., multi-phase fights, environmental interactions).
+      * 5.3 Ecosystem Interactions
+      * How enemies interact with each other and the environment (e.g., food chains, territorial behavior).
+________________
+
+
+6. Art and Visual Design
+      * 6.1 General Aesthetic
+      * Art style (e.g., dark and atmospheric, hand-drawn, pixel art).
+      * Color palettes for different biomes (e.g., glowing blues and greens for bioluminescent areas, earthy browns for tunnels).
+      * 6.2 Character Design
+      * Protagonist and NPC designs.
+      * Enemy and boss designs.
+      * 6.3 Environmental Details
+      * Props, lighting, and effects (e.g., glowing fungi, falling rocks, dynamic shadows).
+________________
+
+
+7. Sound and Music
+      * 7.1 Atmosphere
+      * Sound effects (e.g., dripping water, distant monster roars, echoing footsteps).
+      * Music style (e.g., ambient, tense, orchestral).
+      * 7.2 Dynamic Audio
+      * How sound changes based on the environment or player actions (e.g., music intensifies during combat, echoes in large caverns).
+________________
+
+
+8. Technical Details
+      * 8.1 Engine and Tools
+      * Unity 2D setup, plugins, and tools being used.
+      * 8.2 Controls
+      * Input methods (e.g., keyboard/mouse, controller).
+      * Control scheme (e.g., movement, combat, abilities).
+      * 8.3 Performance
+      * Target frame rate and optimization goals.
+________________
+
+
+9. Prototyping Plan
+      * 9.1 Current Progress
+      * Movement
+      * Dash
+      * Blast
+      * Simple attack and damage
+      * 9.2 Next Steps
+      * Prototype exploring dark areas:
+      * Cone light
+      * Sphere light
+      * No light - rely on bioluminescent elements
+      * No light - use sonar mapping
+      * 9.3 Testing Goals
+      *       * What needs to be tested (e.g., player movement, combat feel, exploration mechanics).
+________________
+
+
+10. Obvious but Critical Elements
+      * 10.1 Metroidvania Essentials
+      * Varied enemies with unique behaviors.
+      * Interconnected map with backtracking and ability gating.
+      * Hidden areas and rewards.
+      * 10.2 Player Feedback
+      * Clear visual and audio feedback for player actions (e.g., hitting enemies, solving puzzles).
+      * 10.3 Accessibility
+      * Options for different skill levels (e.g., difficulty settings, assist modes).
+________________
+
+
+11. Future Ideas and Expansions
+      * 11.1 New Biomes
+      * Ideas for additional ecosystems (e.g., underwater caves, volcanic chambers).
+      * 11.2 New Mechanics
+      * Potential mechanics to add later (e.g., taming monsters, time-based events).
+      * 11.3 Story Expansions
+      * Additional storylines or lore to explore (e.g., the origin of the rift, ancient civilizations).
+________________
+
+
+12. Appendix
+      * 12.1 References
+      * Games, movies, or books that inspire your project.
+      * 12.2 Notes and Brainstorms
+      * Random ideas, sketches, or concepts that don’t fit elsewhere.
