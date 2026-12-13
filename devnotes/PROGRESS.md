@@ -8,11 +8,12 @@ Newest at the top. One entry per working session: what changed, what it proved, 
 
 **Added.** Attack is now a visible **sector** instead of an invisible axis-aligned box: one
 point list (`_arc_points`) feeds both the `ConvexPolygonShape2D` hitbox and the drawn swing, so
-what you see is what hits. Tunables: `attack_reach` 1.3 m outer radius (was an 0.7 m offset on a
-box — same effective range), new `attack_arc_degrees` 110. New arena **PogoDummy**: a 1.2×2.6 m
-post over the pit, top at y = 2.4, so there is something to hit *above* and *below* the player;
-`dummy.gd` now draws its own collision box, so a resized dummy cannot draw a different target
-than the one you hit.
+what you see is what hits. Tunables: `attack_reach` 1.7 m outer radius (was an 0.7 m offset on a
+box), new `attack_arc_degrees` 110. The arena keeps **one** target, a 1.2×2.6 m dummy standing
+on the flat run-up at x = -8, so there is something to hit above and below the player and it is
+in range from a standing start; it is **indestructible** (a lethal hit refills it) so a combo or
+pogo chain can be drilled without a reset. `dummy.gd` now draws its own collision box, so a
+resized dummy cannot draw a different target than the one you hit.
 
 **Pogo works** (D-008): a downward swing landing on something below the player replaces the
 vertical axis with `-attack_pogo_power` (26 m/s) and leaves sideways velocity untouched, so a
@@ -20,7 +21,7 @@ bounce carries the run. Refused while grounded; queued and applied inside `step(
 hit resolves during the physics flush; clears live dash/blast timers so nothing can swallow it.
 
 **Verified:** `run_tests.sh` **40/40**. Sector measured geometrically per aim: 110° wide, exactly
-symmetric about the aim, tip at 1.30 m — all four directions (the box it replaced could not do
+symmetric about the aim, tip at 1.70 m — all four directions (the box it replaced could not do
 down). New tests: 3 unit (bounce keeps sideways speed, beats a live dash/blast, no-op grounded)
 + 1 scene (fall onto the post, down-swing, measured bounce up with sideways speed intact).
 `test_attack_hits_the_dummy_through_its_mask` still passes on the new shape.

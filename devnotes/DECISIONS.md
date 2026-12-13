@@ -119,7 +119,7 @@ Format: `## D-NNN — title`, then `Date`, `Context`, `Decision`, `Consequences`
   blast to damage". A target to swing at existed only at ground level, so nothing above the
   player could be hit at all.
 - **Decision:** (1) The hitbox is one convex **sector** centred on the aim: `attack_reach`
-  (1.3 m) and `attack_arc_degrees` (110°) generate a `ConvexPolygonShape2D` fan that is
+  (1.7 m) and `attack_arc_degrees` (110°) generate a `ConvexPolygonShape2D` fan that is
   simultaneously the collision shape and the drawn swing, parented to the player and pivoting
   on the body centre. Same point list for both, so the arc shown cannot disagree with the arc
   that hit. (2) The **pogo belongs to the attack, not the blast**: a downward swing that hits
@@ -133,5 +133,6 @@ Format: `## D-NNN — title`, then `Date`, `Context`, `Decision`, `Consequences`
   tuning snapshot carrying the old fields needs re-reading. The bounce clears the dash and
   blast timers as the newest override — the lesson from this session's swallowed-launch bug,
   so a pogo can never be eaten by a verb already in flight. Air control is unchanged, so a
-  pogo chain is steerable mid-bounce. The arena gained a second, taller dummy over the pit for
-  exactly this reason.
+  pogo chain is steerable mid-bounce. The arena's single dummy is tall (2.6 m) for exactly this
+  reason, and indestructible — it is a drill target, so it refills on a lethal hit instead of
+  disappearing mid-combo.

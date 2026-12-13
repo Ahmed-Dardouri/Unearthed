@@ -151,7 +151,8 @@ project reference (MOVEMENT.md §4).
   scene; `attack_arc_degrees` 110, `attack_reach` 1.3, `attack_pogo_power` 26 (all first guesses).
 - **Measured, before any feel judgement:**
   - The sector is exactly 110° wide, **symmetric about the aim** (−55.0°/+55.0°) and reaching
-    exactly 1.30 m on all four aims. The box it replaced was axis-aligned regardless of aim, so
+    exactly 1.30 m on all four aims (re-measured after the range raise: 1.70 m, same symmetry).
+    The box it replaced was axis-aligned regardless of aim, so
     a down-swing reached sideways; that is why "attack the dummy from above" had no shape to it.
   - The bounce replaces the vertical axis outright (`vel.y = -26`) and touches nothing else;
     sideways speed after the bounce equals the tick's ordinary air drag, i.e. untouched.
@@ -166,3 +167,16 @@ project reference (MOVEMENT.md §4).
 - **Verdict:** keep the shape, retune the numbers on the feel pass.
 - **Follow-up:** fold the sector + pogo under a weapon Resource (TASKS M2 "Basic Sword" now
   partly landed); decide whether a pogo should get its own gravity multiplier.
+
+## 2026-12-13 — same session, follow-up tuning (no new mechanism)
+
+- **Range up:** `attack_reach` 1.3 → **1.7 m**. Re-measured the spawned sector per aim: still
+  exactly ±55.0° about the aim, farthest point 1.70 m on all four directions.
+- **Target:** the arena now has **one** dummy, moved to x = -8 on the flat run-up (was at -1,
+  hanging in the pit under the one-way platform, which is why it doubled as the pogo post).
+  It is 1.2x2.6 m, feet on the floor, and the gap from spawn to its near face is 0.85 m — in
+  range from a standing start. It is **indestructible**: a lethal hit refills it instead of
+  hiding it, so combos and pogo chains can be drilled without a reset. The pogo test therefore
+  asserts the `hit` signal rather than a health drop (health can now legitimately return to
+  full mid-test), plus `test_the_dummy_survives_a_lethal_hit`.
+- **Verified:** 41/41 green, including the user's new `attack` = R binding (no key clash).

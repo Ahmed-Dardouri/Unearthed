@@ -2,6 +2,9 @@ extends Area2D
 ## Training dummy: stands still, takes hits, reports them. Layer 4 so the player's attack
 ## hitbox (mask `world_mask << 2`) finds it and the player's movement probes ignore it.
 ## An Area2D rather than a body: it is a target, not an obstacle.
+##
+## Indestructible: it refills the moment a hit would finish it, so a combo or a pogo chain can
+## be drilled without the target vanishing mid-run. The flash is the feedback that matters.
 
 signal hp_changed(hp: int, hp_max: int)
 signal hit(damage: int, source: Node)
@@ -20,11 +23,11 @@ func _ready() -> void:
 func take_damage(amount: int, source: Node = null) -> void:
 	_hp = maxi(0, _hp - amount)
 	hit.emit(amount, source)
-	hp_changed.emit(_hp, max_health)
 	modulate = Color(1.6, 0.6, 0.6)
 	create_tween().tween_property(self, "modulate", Color(1, 1, 1), 0.15)
 	if _hp <= 0:
-		visible = false
+		_hp = max_health  # refilled, not killed: the bar refills rather than the target respawning
+	hp_changed.emit(_hp, max_health)
 
 func hp() -> int:
 	return _hp

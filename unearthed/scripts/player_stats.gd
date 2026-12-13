@@ -65,8 +65,8 @@ extends Resource
 ## Hitbox lifetime. The prototype's `duration`, kept as the VFX/hitbox window.
 @export var attack_duration := 0.05
 ## Outer radius of the swing arc, measured from the body centre. (Was the offset of a box
-## whose half-length added 0.6 m; 1.3 keeps the same effective range.)
-@export var attack_reach := 1.3
+## whose half-length added 0.6 m.)
+@export var attack_reach := 1.7
 ## Total opening of the swing arc, centred on the aim. Under 180 keeps the sector convex,
 ## which is what lets one CollisionShape2D be the whole hitbox.
 @export var attack_arc_degrees := 110.0

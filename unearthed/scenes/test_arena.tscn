@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://d4fnmm2mybttd"]
+[gd_scene load_steps=8 format=3 uid="uid://d4fnmm2mybttd"]
 
 [ext_resource type="Script" uid="uid://c0jqcmgkqe4at" path="res://scripts/test_arena.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2"]
@@ -8,13 +8,11 @@
 [ext_resource type="Script" uid="uid://dl3p15ymoervv" path="res://scripts/dummy.gd" id="6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dummy"]
-size = Vector2(0.9, 1.4)
+size = Vector2(1.2, 2.6)
+
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hazard"]
 size = Vector2(4, 1.6)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pogo"]
-size = Vector2(1.2, 2.6)
 
 [node name="Arena" type="Node2D"]
 script = ExtResource("1")
@@ -33,20 +31,12 @@ script = ExtResource("4")
 player_path = NodePath("../Player")
 
 [node name="Dummy" type="Area2D" parent="."]
-position = Vector2(-5, 0)
+position = Vector2(-8, 0)
 script = ExtResource("6")
 
 [node name="DummyShape" type="CollisionShape2D" parent="Dummy"]
-position = Vector2(0, -0.7)
-shape = SubResource("RectangleShape2D_dummy")
-
-[node name="PogoDummy" type="Area2D" parent="."]
-position = Vector2(-1, 5)
-script = ExtResource("6")
-
-[node name="DummyShape" type="CollisionShape2D" parent="PogoDummy"]
 position = Vector2(0, -1.3)
-shape = SubResource("RectangleShape2D_pogo")
+shape = SubResource("RectangleShape2D_dummy")
 
 [node name="Hazard" type="Area2D" parent="."]
 position = Vector2(-2, 6.6)
