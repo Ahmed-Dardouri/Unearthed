@@ -163,6 +163,33 @@ func test_no_two_actions_share_a_physical_key() -> void:
 			continue  # E is dash *and* interact on purpose; nothing reads interact yet
 		assert_eq(pair.size(), 1, "physical key %d double-bound to %s" % [key, pair])
 
+## The pogo through the real scene: fall over the pit onto the tall post, swing down
+## (`move_down` held aims the arc down by the priority rule; `move_right` held keeps the
+## sideways speed fed by input), land the hit on the dummy, and the bounce must replace the
+## fall outright while the sideways speed survives. The post's top is at y = 2.4 over the
+## pit, so the only thing under a missed bounce is the hazard — the bounce is earned or lost.
+func test_down_swing_on_the_post_bounces_up_keeping_sideways_speed() -> void:
+	# Placed so the down-swing's sector already covers the post's top face: the pivot sits at
+	# feet - 0.85, so at y = 2 the arc reaches 2.45 against a top face at 2.4.
+	_player.global_position = Vector2(-1.6, 2.0)
+	_player.core().vel = Vector2(6.0, 8.0)  # mid-run and mid-fall, over the pit
+	var dummy: Node = _arena.get_node("PogoDummy")
+	var hp_before: int = dummy.hp()
+	Input.action_press("jump")        # held, so the bounce is not read mid short-hop penalty:
+	Input.action_press("move_right")  # sideways speed kept fed, so its survival is visible
+	Input.action_press("move_down")   # and the priority rule aims the arc down
+	Input.action_press(&"attack")
+	await wait_physics_frames(6)  # the area goes live on the next flush, the bounce on the one after
+	Input.action_release("attack")
+	var r: Dictionary = _player.readout()
+	assert_lt(dummy.hp(), hp_before, "the sector found the dummy")
+	assert_lt(r.vel.y, -_player.stats.attack_pogo_power * 0.5, "bounced up, not still falling")
+	assert_gt(r.vel.x, 6.0, "sideways speed survived the bounce")
+	Input.action_release("jump")
+	Input.action_release("move_right")
+	Input.action_release("move_down")
+	await wait_physics_frames(30)
+
 func test_attack_hits_the_dummy_through_its_mask() -> void:
 	var dummy: Node = _arena.get_node("Dummy")
 	assert_eq(dummy.hp(), dummy.max_health, "the dummy starts untouched")

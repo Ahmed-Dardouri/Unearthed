@@ -29,6 +29,12 @@ func take_damage(amount: int, source: Node = null) -> void:
 func hp() -> int:
 	return _hp
 
+## Draws its own collision box, so a scene that resizes the dummy (the arena's pogo post is
+## taller) cannot end up drawing a different target than the one you hit.
 func _draw() -> void:
-	draw_rect(Rect2(-0.45, -1.4, 0.9, 1.4), Color(0.55, 0.3, 0.3), true)
-	draw_rect(Rect2(-0.45, -1.4, 0.9, 1.4), Color(0, 0, 0, 0.4), false, 0.04)
+	var shape := get_node_or_null("DummyShape") as CollisionShape2D
+	var size := shape.shape.get_rect().size if shape != null else Vector2(0.9, 1.4)
+	var offset: Vector2 = shape.position if shape != null else Vector2(0, -0.7)
+	var box := Rect2(offset - size * 0.5, size)
+	draw_rect(box, Color(0.55, 0.3, 0.3), true)
+	draw_rect(box, Color(0, 0, 0, 0.4), false, 0.04)

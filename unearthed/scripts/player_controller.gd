@@ -15,6 +15,8 @@ signal stuck_started
 signal stuck_ended
 signal dash_started
 signal blast_started(direction: Vector2, multiplier: float)
+signal attacked(direction: Vector2)
+signal pogoed
 signal hp_changed(hp: int, hp_max: int)
 signal died
 signal restored
@@ -106,6 +108,8 @@ func _on_event(event: String) -> void:
 			stuck_ended.emit()
 		"dash":
 			dash_started.emit()
+		"pogo":
+			pogoed.emit()
 		"blast":
 			blast_started.emit(_core.blast_dir, _core.blast_mult)
 			_spawn_blast_marker()
@@ -180,22 +184,31 @@ func _try_attack(held_aim: Vector2) -> void:
 	if _attack_cd > 0.0:
 		return
 	_attack_cd = stats.attack_cooldown
-	_spawn_hitbox(held_aim if held_aim != Vector2.ZERO else Vector2(_core.facing, 0.0))
+	var dir := held_aim if held_aim != Vector2.ZERO else Vector2(_core.facing, 0.0)
+	_spawn_hitbox(dir)
+	attacked.emit(dir)
 
-## Short-lived Area2D, standing in for the prototype's spawned attack prefab. Mask 4 =
-## the dummy's layer, so it hits training targets and nothing else.
+## The swing: one convex sector centred on the aim, whose `CollisionPolygon2D` fan is both the
+## hitbox and the polygon drawn for the VFX, so the two cannot disagree about what was swung.
+## (The old hitbox was an axis-aligned box offset along the aim, so a down-swing actually
+## reached sideways, and its drawn box was never drawn at all.) Parented to the player and
+## pivoting on the body centre, which is also the VFX pivot. `attack_arc_degrees` under 180
+## keeps the fan convex, which is what a single 2D collision shape requires.
 func _spawn_hitbox(dir: Vector2) -> void:
+	var pivot := Vector2(0.0, _shape.position.y)
+	var arc := _arc_points()
 	var area := Area2D.new()
 	var shape := CollisionShape2D.new()
-	var rect := RectangleShape2D.new()
-	rect.size = stats.attack_box
-	shape.shape = rect
+	var poly := ConvexPolygonShape2D.new()
+	poly.points = arc
+	shape.shape = poly
 	area.add_child(shape)
 	area.collision_layer = 0
-	area.collision_mask = world_mask << 2
+	area.collision_mask = world_mask << 2  # the targets' layer; movement probes ignore areas
 	area.monitorable = false
-	area.global_position = global_position + Vector2(0.0, _shape.position.y) + dir * stats.attack_reach
-	get_parent().add_child.call_deferred(area)
+	area.position = pivot
+	area.rotation = dir.angle()
+	add_child(area)
 	var hit: Array[Node] = []
 	var on_hit := func(target: Node) -> void:
 		# area_entered for targets like the dummy, body_entered for enemies that are bodies.
@@ -203,9 +216,36 @@ func _spawn_hitbox(dir: Vector2) -> void:
 			return
 		hit.append(target)
 		target.take_damage(stats.attack_damage, self)
+		# The pogo: a downward swing that connects on something *below* the player earns the
+		# bounce. Queued rather than applied here — the hit lands during the physics flush,
+		# after this tick's integrator step, so a velocity written now would be a tick stale.
+		if dir.y > 0.0 and target.global_position.y > global_position.y:
+			_core.pogo_power = stats.attack_pogo_power
 	area.area_entered.connect(on_hit)
 	area.body_entered.connect(on_hit)
 	get_tree().create_timer(stats.attack_duration).timeout.connect(area.queue_free)
+
+	# The drawn swing outlives the hitbox so a 3-tick window reads as a swing, not a flicker.
+	var visual := Polygon2D.new()
+	visual.polygon = arc
+	visual.color = Color(0.95, 0.97, 1.0, 0.85)
+	visual.z_index = 40
+	visual.position = pivot
+	visual.rotation = dir.angle()
+	add_child(visual)
+	var tween := create_tween()
+	tween.tween_property(visual, "modulate:a", 0.0, 0.15)
+	tween.tween_callback(visual.queue_free)
+
+## The swing sector in local space, centred on +x (each swing is rotated onto the aim): the
+## pivot, then one point per slice of the arc at `attack_reach`. A pie slice is convex, which is
+## what lets one `ConvexPolygonShape2D` be the whole hitbox.
+func _arc_points() -> PackedVector2Array:
+	var span := deg_to_rad(stats.attack_arc_degrees)
+	var points := PackedVector2Array([Vector2.ZERO])
+	for i in 9:
+		points.append(Vector2(stats.attack_reach, 0.0).rotated(-span * 0.5 + span * (float(i) / 8.0)))
+	return points
 
 func _spawn_blast_marker() -> void:
 	var marker := Polygon2D.new()

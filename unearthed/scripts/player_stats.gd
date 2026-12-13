@@ -64,5 +64,13 @@ extends Resource
 @export var attack_cooldown := 0.4
 ## Hitbox lifetime. The prototype's `duration`, kept as the VFX/hitbox window.
 @export var attack_duration := 0.05
-@export var attack_reach := 0.7
-@export var attack_box := Vector2(1.2, 1.0)
+## Outer radius of the swing arc, measured from the body centre. (Was the offset of a box
+## whose half-length added 0.6 m; 1.3 keeps the same effective range.)
+@export var attack_reach := 1.3
+## Total opening of the swing arc, centred on the aim. Under 180 keeps the sector convex,
+## which is what lets one CollisionShape2D be the whole hitbox.
+@export var attack_arc_degrees := 110.0
+## Upward speed a landed downward swing hands back — the pogo (D-008). Replaces vertical
+## velocity outright, so it is the blast's launch rule with a different verb; matched to
+## `blast_speed` so the two vertical launches feel like one move.
+@export var attack_pogo_power := 26.0

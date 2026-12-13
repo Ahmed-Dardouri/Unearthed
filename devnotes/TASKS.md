@@ -50,6 +50,8 @@ prove it can hold state.
       is the starting point, timers not coroutines
 - [ ] Basic Sword: directional short-range AOE, moderate cooldown, hit feedback (hit-stop, knock,
       flash — see `MOVEMENT.md` §7 feedback layers)
+      — *partly landed ahead of M2: the directional sector hitbox and the pogo exist as one
+      hardcoded attack (D-008). Folding it under a weapon Resource is this box's remaining work.*
 - [ ] Pulse Gauntlets: slow base cooldown; landed hits ramp cooldown down to a stack cap; decay
       after 4–5 s without a landed hit; taking damage drops stacks; visible stack state
 - [ ] Equipping: one weapon, changed only at resting spots (placeholder UI: keybind on a rest point)

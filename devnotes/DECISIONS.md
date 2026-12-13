@@ -109,3 +109,29 @@ Format: `## D-NNN — title`, then `Date`, `Context`, `Decision`, `Consequences`
   step and arc prediction, so the drawn arc cannot disagree with the step.
 - **Consequences:** Probe reach is a tunable, visible in the inspector. Unity's 0.05 numbers
   did not transfer for this one value, and it is the only ported number that did not.
+
+## D-008 — Attack is a sector; a landed down-swing is a pogo
+
+- **Date:** 2026-12-13
+- **Context:** M0 shipped the attack as a short-lived *axis-aligned box* offset along the aim,
+  with an `attack_box` size that was never drawn — so swinging down reached sideways, and the
+  VFX the field promised did not exist. Separately, `§8`/D-006 parked the pogo as "M2+, needs
+  blast to damage". A target to swing at existed only at ground level, so nothing above the
+  player could be hit at all.
+- **Decision:** (1) The hitbox is one convex **sector** centred on the aim: `attack_reach`
+  (1.3 m) and `attack_arc_degrees` (110°) generate a `ConvexPolygonShape2D` fan that is
+  simultaneously the collision shape and the drawn swing, parented to the player and pivoting
+  on the body centre. Same point list for both, so the arc shown cannot disagree with the arc
+  that hit. (2) The **pogo belongs to the attack, not the blast**: a downward swing that hits
+  something *below* the player replaces the vertical axis with `-attack_pogo_power` (26,
+  matched to `blast_speed` so both vertical launches feel like one move). Sideways velocity
+  survives verbatim, the same rule a blast launch follows. Refused while grounded. The bounce
+  is queued (`MovementCore.pogo_power`) and applied inside `step()`, because the hit resolves
+  during the physics flush — after the tick's integrator step.
+- **Consequences:** Blast stays mobility-only (D-006 holds; nothing about the blast changed).
+  `attack_box` is gone and `attack_reach` changed meaning (offset → outer radius), so any
+  tuning snapshot carrying the old fields needs re-reading. The bounce clears the dash and
+  blast timers as the newest override — the lesson from this session's swallowed-launch bug,
+  so a pogo can never be eaten by a verb already in flight. Air control is unchanged, so a
+  pogo chain is steerable mid-bounce. The arena gained a second, taller dummy over the pit for
+  exactly this reason.

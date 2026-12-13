@@ -340,6 +340,54 @@ func test_blast_cancels_a_live_dash() -> void:
 	assert_eq(core.vel.y, -_stats.blast_speed, "and its launch owns the tick")
 	assert_eq(core.dash_timer, 0.0, "the dash hands over instead of overwriting it")
 
+## Pogo: a queued bounce replaces the vertical axis only, so the sideways speed the player
+## arrived with survives verbatim — the same rule the blast launch follows.
+func test_pogo_bounces_up_and_keeps_sideways_speed() -> void:
+	var core := MovementCore.new()
+	core.state = MovementCore.State.AIR
+	core.vel = Vector2(_stats.max_speed, 6.0)  # airborne, falling, at full run speed
+	core.pogo_power = _stats.attack_pogo_power
+	core.step(_idle_frame(), _grounded_probes(false), _stats, DT)
+	assert_true("pogo" in core.events, "the bounce is reported")
+	assert_eq(core.vel.y, -_stats.attack_pogo_power, "vertical is replaced outright")
+	# Nothing above-cap was written to x: the tick's only horizontal change is the air drag
+	# every airborne tick pays, so the bounce demonstrably touched the vertical axis alone.
+	assert_almost_eq(core.vel.x, _stats.max_speed - _stats.air_deceleration * DT, 0.001,
+		"sideways is untouched by the bounce")
+	assert_eq(core.pogo_power, 0.0, "and the request is consumed")
+
+## The bounce is the newest override, so it must win against a dash or blast still in flight.
+## Both verbs used to be swallowed exactly this way (the dash branch of `_handle_override`
+## rewrote the whole vector), which is why the pogo clears their timers rather than racing them.
+func test_pogo_overrides_a_live_dash_and_blast() -> void:
+	for prior in ["dash", "blast"]:
+		var core := MovementCore.new()
+		_make_grounded(core)
+		core.last_h = 1.0
+		var trigger := _idle_frame()
+		trigger.aim = Vector2(1, 0)
+		if prior == "dash":
+			trigger.dash_down = true
+		else:
+			trigger.blast_down = true
+		core.step(trigger, _grounded_probes(), _stats, DT)
+		assert_true(core.dash_timer > 0.0 or core.blast_timer > 0.0, "%s is live" % prior)
+		core.state = MovementCore.State.AIR
+		core.vel = Vector2(0, 6.0)
+		core.pogo_power = _stats.attack_pogo_power
+		core.step(_idle_frame(), _grounded_probes(false), _stats, DT)
+		assert_eq(core.vel.y, -_stats.attack_pogo_power, "pogo wins over a live %s" % prior)
+
+## No bounce while grounded: the floor owns the vertical axis, and a bounce the player cannot
+## feel must not be spent either.
+func test_pogo_does_nothing_while_grounded() -> void:
+	var core := MovementCore.new()
+	_make_grounded(core)
+	core.pogo_power = _stats.attack_pogo_power
+	core.step(_idle_frame(), _grounded_probes(), _stats, DT)
+	assert_almost_eq(core.vel.y, _stats.grounding_force, 0.001, "still just pressed to the floor")
+	assert_true("pogo" not in core.events, "and the request is dropped, not queued")
+
 func test_wall_blast_multipliers() -> void:
 	# Into the clinging wall: boosted.
 	var into := _stuck_core()

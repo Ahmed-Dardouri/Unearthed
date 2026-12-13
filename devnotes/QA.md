@@ -144,3 +144,25 @@ project reference (MOVEMENT.md §4).
   reads `interact` yet) instead of failing the suite for it.
 - **Follow-up:** feel of the priority rule is the human call — specifically whether `up`
   beating `left/right` is right for side-blasts while descending a shaft.
+
+## 2026-12-13 — play-test 5 (same session): frontal attack arc + pogo
+
+- **Setup:** headless geometry probe of the swing polygon, plus `run_tests.sh` on the real
+  scene; `attack_arc_degrees` 110, `attack_reach` 1.3, `attack_pogo_power` 26 (all first guesses).
+- **Measured, before any feel judgement:**
+  - The sector is exactly 110° wide, **symmetric about the aim** (−55.0°/+55.0°) and reaching
+    exactly 1.30 m on all four aims. The box it replaced was axis-aligned regardless of aim, so
+    a down-swing reached sideways; that is why "attack the dummy from above" had no shape to it.
+  - The bounce replaces the vertical axis outright (`vel.y = -26`) and touches nothing else;
+    sideways speed after the bounce equals the tick's ordinary air drag, i.e. untouched.
+  - The swing renders: frozen-world screenshot diff shows a 1645-px region 41 px wide at zoom
+    32 = **1.28 m**, spanning ±33 px = ±1.03 m about the pivot — the measured 110° sector at
+    1.3 m reach, drawn pointing along the aim. (Hitbox and VFX share one point list, so this
+    also confirms the drawn shape is the shape that hits.)
+  - Read `vel.y` without holding `jump` and a bounce reads as ~2 m/s after four frames: the
+    short-hop penalty (`jump_end_early_gravity_modifier` ×3) eats a pogo the same way it eats a
+    tapped jump. Deliberate for now — no pogo-specific gravity — but it is the first thing to
+    measure if pogo chains feel dead.
+- **Verdict:** keep the shape, retune the numbers on the feel pass.
+- **Follow-up:** fold the sector + pogo under a weapon Resource (TASKS M2 "Basic Sword" now
+  partly landed); decide whether a pogo should get its own gravity multiplier.

@@ -61,6 +61,11 @@ var blast_timer := 0.0
 var blast_dir := Vector2.ZERO
 var blast_mult := 1.0
 
+## A pogo bounce the controller queued from a landed downward swing, in m/s; 0 = nothing
+## pending. Queued rather than applied on the spot because the hit resolves mid-step (from
+## inside `move_and_slide`), where a velocity written there is about to be overwritten.
+var pogo_power := 0.0
+
 var stamina := 0.0
 var stuck_side := 0
 var time_since_stuck := INF
@@ -101,6 +106,7 @@ func copy_from(o: MovementCore) -> void:
 	blast_timer = o.blast_timer
 	blast_dir = o.blast_dir
 	blast_mult = o.blast_mult
+	pogo_power = o.pogo_power
 	stamina = o.stamina
 	stuck_side = o.stuck_side
 	time_since_stuck = o.time_since_stuck
@@ -143,6 +149,8 @@ func step(input: Frame, probes: Probes, s: PlayerStats, dt: float) -> void:
 	_handle_horizontal(input, s, dt)
 	_handle_wall_slide(s)
 	_handle_gravity(s, dt)
+	if pogo_power > 0.0:
+		_try_pogo(s)
 	_handle_override(s)
 
 	# Wall is a reset surface, as in the prototype — but not while an override is still
@@ -254,6 +262,24 @@ func _handle_override(s: PlayerStats) -> void:
 			vel.x = launch.x
 		else:
 			vel.y = launch.y
+
+## Pogo: a downward swing that landed on something below the player hands the vertical axis
+## back. Vertical only — sideways velocity survives verbatim, exactly as in a blast launch, so
+## a pogo chain carries the run with it. It clears the other override timers because it is the
+## newer verb: without that, a dash or blast still in flight rewrites the whole vector next
+## tick and the bounce disappears (the bug that made blast launches inconsistent). Refused
+## while grounded: the floor owns the vertical axis there, and a bounce that cannot be felt
+## would still have armed the state.
+func _try_pogo(s: PlayerStats) -> void:
+	if grounded():
+		pogo_power = 0.0
+		return
+	dash_timer = 0.0
+	blast_timer = 0.0
+	vel.y = -pogo_power
+	ended_jump_early = false
+	pogo_power = 0.0
+	events.append("pogo")
 
 func _try_dash(s: PlayerStats) -> void:
 	if not dash_ready or dash_cd > 0.0:

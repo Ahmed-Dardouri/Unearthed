@@ -47,6 +47,8 @@ func _ready() -> void:
 	_player.dash_started.connect(func() -> void: _log_line("dash"))
 	_player.blast_started.connect(func(dir: Vector2, mult: float) -> void:
 		_log_line("blast %s x%.2f" % [dir, mult]))
+	_player.attacked.connect(func(dir: Vector2) -> void: _log_line("swing %s" % dir))
+	_player.pogoed.connect(func() -> void: _log_line("pogo"))
 	_player.died.connect(func() -> void: _log_line("death"))
 	_redraw_log()
 

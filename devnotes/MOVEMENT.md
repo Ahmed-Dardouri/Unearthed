@@ -324,7 +324,8 @@ Verdicts: (1) **no lunge** — the attack is the damage verb only until M2; the 
 question resolves by deletion. (2) **no air-recovery verb** in M0; the air gate arrives
 with the ability layer and slots into `_handle_jump`'s gate as one added term.
 (3) **cling costs stamina** (`wall_stamina`, 4 s, refills on landing). (4) blast stays
-**mobility-only**; pogo is an M2+ call. (5) prototype's **full air control preserved**
+**mobility-only**; pogo is an M2+ call — landed early on the **attack** instead, so the pogo is a
+swing property (D-008) and the blast is still untouched by it. (5) prototype's **full air control preserved**
 on purpose. All five are live in `scripts/movement_core.gd`.
 
 1. Attack lunge direction: currently *opposite* the held direction. Sign error or intentional recoil?
