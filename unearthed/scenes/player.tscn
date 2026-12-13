@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/player_controller.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/player_stats_default.tres" id="2"]
+
+; Unity prototype capsule was 0.9 x 1.4 (read from the player prefab). Enlarged on
+; 2026-12-13 play-test feedback: at 32 px/m the ported body reads small on screen.
+; Feet stay at the node origin, so this position is half the height.
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(1.1, 1.7)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 3
+floor_max_angle = 0.785398
+floor_snap_length = 0.12
+script = ExtResource("1")
+stats = ExtResource("2")
+max_health = 3
+i_frames = 0.5
+world_mask = 1
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.85)
+shape = SubResource("RectangleShape2D_body")

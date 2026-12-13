@@ -1,0 +1,45 @@
+[gd_scene load_steps=9 format=3 uid="uid://d4fnmm2mybttd"]
+
+[ext_resource type="Script" uid="uid://c0jqcmgkqe4at" path="res://scripts/test_arena.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2"]
+[ext_resource type="Script" uid="uid://gqqs15daytin" path="res://scripts/test_camera.gd" id="3"]
+[ext_resource type="Script" uid="uid://cs8hiiubvsm3o" path="res://scripts/debug_overlay.gd" id="4"]
+[ext_resource type="Script" uid="uid://ocqvuts464u" path="res://scripts/hazard.gd" id="5"]
+[ext_resource type="Script" uid="uid://dl3p15ymoervv" path="res://scripts/dummy.gd" id="6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dummy"]
+size = Vector2(0.9, 1.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hazard"]
+size = Vector2(4, 1.6)
+
+[node name="Arena" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector2(-6, 0)
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(-6, -2)
+zoom = Vector2(32, 32)
+script = ExtResource("3")
+target = NodePath("../Player")
+
+[node name="DebugOverlay" type="Node2D" parent="."]
+script = ExtResource("4")
+player_path = NodePath("../Player")
+
+[node name="Dummy" type="Area2D" parent="."]
+position = Vector2(-5, 0)
+script = ExtResource("6")
+
+[node name="DummyShape" type="CollisionShape2D" parent="Dummy"]
+position = Vector2(0, -0.7)
+shape = SubResource("RectangleShape2D_dummy")
+
+[node name="Hazard" type="Area2D" parent="."]
+position = Vector2(-2, 6.6)
+script = ExtResource("5")
+
+[node name="HazardShape" type="CollisionShape2D" parent="Hazard"]
+shape = SubResource("RectangleShape2D_hazard")

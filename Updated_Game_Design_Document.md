@@ -9,6 +9,7 @@ Established concepts are documented as current design direction.
 Unresolved decisions are collected in the Appendix.
 
 # Document Guide
+Last substantive revision: 2026-12-13 (single-weapon combat rework, §12.5).
 - 1. Game Overview
 - 2. Story and Lore
 - 3. Core Gameplay Mechanics
@@ -28,7 +29,7 @@ Editorial note: This edition preserves the original GDD's structure and existing
 An underground 2D metroidvania combining mystery, exploration, atmospheric horror, combat, and expressive movement. The player descends into a vast subterranean world whose ecosystems, inhabitants, and history are connected by an ancient biological network.
 - Exploration built around discovery, environmental storytelling, hidden paths, and ability-gated progression.
 - An oppressive atmosphere shaped by darkness, lighting, sound, unusual ecosystems, and unpredictable encounters.
-- Combat and traversal built around abilities that can be combined in creative ways.
+- Combat built around a small roster of complete weapons, and traversal built around movement abilities that combine with each other.
 - A central mystery involving the origin of underground life, the Lich King, the Old Gods, and a primordial organism deep in the abyss.
 The game should reward curiosity. Explanations are revealed gradually through places, creatures, NPCs, artifacts, and the Lich King's partially restored writings.
 ## 1.2 Target Audience
@@ -39,7 +40,7 @@ The game should reward curiosity. Explanations are revealed gradually through pl
 - A distinctive underground horror setting with a hidden human civilization.
 - A sense of mystery supported by fragmented and sometimes unreliable accounts of history.
 - Darkness and visibility as elements of exploration and tension.
-- A dual-wield combat system built around weapon interactions, alongside self-contained two-handed weapons.
+- A small roster of complete weapons, each with its own defining mechanic and a full-game upgrade path, so that the equipped weapon is a real playstyle choice rather than a stat stick.
 - A biological explanation connecting the underground ecosystem, mutations, longevity, mind influence, and the Old Gods.
 ## 1.4 High-Level Goals
 - Create a strong sense of mystery, discovery, and danger.
@@ -126,110 +127,116 @@ The hidden civilization on the second level serves as an early settlement, quest
 ## 3.2 Combat and Platforming
 
 ### 3.2.1 Combat Philosophy
-Combat should reward experimentation, timing, positioning, and mastery while remaining approachable at a basic level. The system should have a low skill floor and a high skill ceiling: basic attacks and combinations should be useful without demanding frame-perfect execution, while precise timing and clever interactions can provide additional advantages.
+Combat should reward timing, positioning, and mastery while remaining approachable at a basic level. The system should have a low skill floor and a high skill ceiling: a basic attack should always be usable, while precise timing and clever positioning should earn a measurable advantage.
 
-Weapons and abilities should be understood partly as verbs or actions—such as cut, pierce, grapple, pull, blast, freeze, or repel—rather than only as pieces of equipment. Their interactions should create different tactical possibilities, not merely add their damage values together.
+Variety of gameplay choice is the goal, and it is delivered by **the weapon the player is holding**, not by pairing two weapons together. A weapon is understood as a set of verbs—cut, punch, erupt, drain—rather than as a damage-per-second value. Two weapons of similar power should feel completely different to use.
 
-### 3.2.2 Dual-Wield System
-The player can equip two one-handed weapons or abilities, one in each hand, and activate them using two independent inputs.
-- The player can activate either hand first. Activating the other weapon within the relevant interaction window can trigger a combination.
-- Combination identity should not depend on which hand was activated first. The intermediate animation or setup may differ, but the resulting interaction should be consistent.
-- Combinations can support both combat and traversal.
-- The player commits to the selected pair until reaching a resting spot, where equipment can be changed. This makes the choice meaningful and encourages players to adapt their loadout to the challenges ahead.
-- Each weapon should remain useful on its own. A combination should add a new interaction or tactical option rather than compensate for a weak base weapon.
-- Basic combination timing should be forgiving. More precise timing can improve the result, such as increasing mobility, control, recovery, or the opportunity to continue a sequence.
-- A missed precision window should generally fall back to the basic weapon effect rather than making the entire action fail.
+Weapons and mobility are separate systems. Traversal interactions belong to movement abilities (§3.2.5), so a weapon never has to exist in order to give the player a way across a gap.
 
-The system should avoid one universally optimal pair. Different combinations should have clear strengths, weaknesses, and purposes, including single-target damage, crowd control, area damage, pursuit, escape, initiation, punishment, and traversal.
+### 3.2.2 Single-Weapon System
+The player equips **one weapon at a time**. There is no off-hand, no paired activation, and no combination state to manage during an encounter.
+- The equipped weapon is changed at a resting spot, never mid-encounter. The commitment makes the choice meaningful and keeps the combat decision about execution rather than about inventory.
+- Every weapon must remain usable for the whole game. Weapons are not replaced by stronger versions; they are **upgraded** (§3.3), so a player who likes one weapon never has to abandon it for a numeric reason.
+- Each weapon is a complete kit: a reliable basic attack plus one defining mechanic (§3.2.4).
+- Each weapon answers the same three questions: what its basic attack does, what its defining mechanic rewards, and what its upgrade path grows into.
+- Weapon stats are compared by role rather than by total damage. A weapon that trades damage for range, or damage for safety, is balanced on its own terms.
+- The roster should avoid a universally optimal weapon. Distinct purposes should include crowd control, single-target pressure, spacing, risk-reward, and rhythm-based aggression.
+- Traversal is never gated behind a weapon choice, only behind movement abilities and relics.
 
-### 3.2.3 One-Handed Weapon and Ability Concepts
-The following are candidate concepts, not a finalized equipment roster.
+### 3.2.3 Weapon Roster
+Current direction. The first two are the development starting point; the rest are designed but deferred, so the system is proven with a simple weapon first and a ramping weapon second.
 
-| Weapon or ability | Core action | Intended role or behaviour |
+| Weapon | Availability | Basic attack | Defining mechanic | Role and risk |
+| --- | --- | --- | --- | --- |
+| **Basic Sword** | Starting weapon | Directional short-range area attack. Decent damage, moderate cooldown. | None. It is the baseline every other weapon is measured against. | Safe, reliable, unconditional. Always works, never excels. |
+| **Pulse Gauntlets** | Early | Directional short-range area attack. Somewhat slow base cooldown. | Consecutive landed hits ramp attack speed up to a stack cap. Stacks drop after roughly 4–5 seconds without a landed hit, and taking damage drops them. | Highest output, paid for in aggression: the player must stay close and must not get hit. Rewards movement mastery. |
+| **Flame Glaive** | Mid | Directional attack with slightly more range than the sword and slightly less damage. | Every third hit releases a powerful directional flame wave. | Rhythm and alignment: rewards lining enemies up and committing to a three-beat pattern. |
+| **War Hammer** | Mid | Directional area attack like the sword, but much slower and much harder hitting. | Every third hit releases a medium-range shockwave in all directions, hitting everything nearby. | Crowd control and interruption. Few, heavy, committal swings; punishes being surrounded and creates breathing room. |
+| **Vampiric Blade** | Late or niche | Very close to the sword in reach and speed. | Every attack consumes the player's health. Every third hit absorbs health from the target it hits. | Risk-reward self-sustain. Strong against groups and long fights where the third hit lands often; punishing against fast, sparse, or long-ranged enemies. |
+
+**Glove naming.** "Pulse Gauntlets" is suggested over "combat gloves": the ramp reads as a pulse or heartbeat the player builds, which gives the HUD, sound, and particle cues one idea to express, and the biological vocabulary fits the setting. Alternatives if that reads wrong: *Feedback Gauntlets* (names the mechanic directly) or *Chitin Knuckles* (names the material).
+
+**Ranged gap.** The sword, gauntlets, glaive, and hammer are all melee, and the vampiric blade's third hit needs an enemy already in reach. Whether a ranged weapon belongs in the roster at all—versus range being carried by abilities and relics—is unresolved (§12.2).
+
+### 3.2.4 Weapon Structure
+Every weapon has the same shape, which is what keeps the roster small and each entry complete.
+
+1. **A reliable basic attack** that works with no setup, no resource, and no precondition.
+2. **One defining mechanic** that changes how the player approaches an encounter, rather than only how much it hurts.
+3. **An upgrade path** that grows the weapon the player already uses.
+
+Rules that follow:
+- A defining mechanic must stay readable mid-fight. Stacks, hit counters, and thresholds need visible state on the weapon or the player, not only a tooltip.
+- A defining mechanic needs a failure state the player can see. The gauntlets losing stacks on damage is punishing but legible; a silent loss would read as a bug.
+- A weapon's identity should not be defined solely by being slower or hitting harder. Every weapon changes *what the player chooses to do*.
+- Upgrades deepen the defining mechanic instead of replacing it (§3.3). An upgrade that makes the hammer's shockwave also build stagger fits; an upgrade that gives the hammer a fireball does not.
+- Exact attack patterns, stack caps, ramp curves, cooldowns, damage, and decay timings remain to be tested.
+
+### 3.2.5 Mobility Interactions
+These were previously carried as weapon combinations. They now belong to the movement abilities themselves, so they work with every equipped weapon and a weapon choice never removes a traversal option. Several already work in the movement prototype.
+
+| Interaction | Effect | Primary purpose |
 | --- | --- | --- |
-| Sword | Cut, slash, parry | Reliable close-range attack and a foundation for melee combinations. |
-| Blast | Explode, propel, interrupt | Directed impulse for damage, knockback, and movement interactions. |
-| Grapple hook | Attach, tether, pull | Attaches to environmental anchors or one enemy at a time; can pull the player toward a target or enable traversal. |
-| Spear or arrow launcher | Pierce, embed, pin | Fires narrow projectiles that can pierce or embed in enemies. Embedded projectiles can be exploited by another weapon. |
-| Arcane orb | Launch, burst, mark, linger | A skillshot projectile that can explode on impact or create an effect at its destination. |
-| Ground rupture | Erupt, stagger, lift | Creates a directional ground attack or hazard that can control enemy positioning. |
-| Crossbow | Pierce | A precise projectile weapon that can pass through enemies lined up in its path. |
-| Frost | Freeze, slow | Applies a crowd-control effect that can be consumed by an attack from the other equipped weapon. |
-| Lightning | Chain | Jumps between nearby enemies and can interact with other attacks or marked targets. |
-| Wind | Repel, deflect, shield | Creates a defensive and offensive gust that can push enemies, protect the player, and reflect projectiles. |
-| Returning blade | Throw, return, catch | Travels away from the player and returns along a path; catching it may reset its cooldown. Its place in the equipment system and its combinations remain unresolved. |
-| Gravity orb | Pull | Creates a field that draws enemies or movable objects toward a point. |
-| Rune mine | Trap, detonate | Places a trap that activates when approached and may be detonated remotely. |
-| Shadow orb | Teleport | Fires an orb and allows the player to teleport to its location. |
-
-### 3.2.4 Two-Handed Weapons
-Two-handed weapons occupy both hands and cannot be combined with another weapon. They should still provide a complete, self-contained combat style and introduce a distinctive mechanic that changes how the player approaches encounters. Their identity should not be defined solely by being slower or dealing more damage.
-
-| Candidate weapon | Core mechanic | Intended gameplay identity |
-| --- | --- | --- |
-| Combat gloves | Consecutive hits increase attack speed. If the player does not land a hit for approximately four seconds, the accumulated stacks are lost. | Sustained aggression and maintaining momentum while dodging or repositioning. |
-| Fire spear | Every third attack releases a directional fire wave. | Attack rhythm, directional area damage, and lining up enemies. |
-| War hammer | Every third attack produces a powerful knockback. | Enemy positioning, interruption, and creating breathing room. |
-
-These examples establish a possible design rule: each two-handed weapon has a reliable basic moveset and one defining mechanic. The exact attack patterns, stack limits, timing, damage, and balance remain to be tested.
-
-### 3.2.5 Combination Examples and Emerging Interactions
-The following combinations illustrate the intended breadth of the system. They are design candidates and should be prototyped before being treated as final mechanics.
-
-| Combination | Effect | Primary purpose |
-| --- | --- | --- |
-| Grapple + Blast | Blast while tethered to an anchor or enemy to launch or swing the player. | Traversal and repositioning. |
-| Sword + Dash | Hold the sword attack while dashing to pass through enemies with a cutting strike. | Aggressive movement and combat. |
-| Wall Stick + Blast | Use a blast while attached to a wall to perform a long dash. | Traversal. |
-| Blast downward while grounded | Direct the blast into the ground to perform a high jump. | Traversal. |
-| Grapple + Spear/Arrow | Projectiles embed in enemies. Grappling an enemy and reaching it can trigger a Rend-like action that tears out the embedded projectiles for damage. | Single-target damage and boss punishment. |
-| Channelled piercing shot + Grapple | A ranged ability channels while the player stands still, then fires a line attack that pierces multiple enemies and applies a stack to each hit. The grapple still attaches to only one enemy at a time. Grappling a stacked target triggers the Rend-like damage. | Group setup followed by a single-target grapple payoff. |
-| Frost + another weapon | Frost slows or freezes an enemy. The next hit from the other equipped weapon consumes the frost effect, deals bonus or critical damage, and removes the crowd-control effect. | Control followed by a deliberate damage payoff. |
-| Lightning + blade | A blade attack has a chance to trigger a lightning chain between nearby enemies. Triggering the chain puts the lightning ability on cooldown, preventing repeated immediate procs from the second weapon. | Melee-driven group damage with a controlled proc rate. |
-| Gravity + Fireball | Pull enemies together, then hit the group with an explosive projectile. | Area damage setup. |
-| Rune Mine + Gravity | Pull enemies into a placed trap. | Crowd control and preparation. |
-| Shadow Orb + Crossbow | Teleport to a chosen position, potentially allowing a shot through or behind enemies. | Repositioning and attack angle. |
-| Wind + projectile | Potentially accelerate, redirect, or otherwise alter a projectile's trajectory. | A possible offensive interaction; exact behaviour is unresolved. |
+| Blast while tethered (grapple to an anchor or enemy) | Launch or swing the player. | Traversal and repositioning. |
+| Blast while wall-stuck | Long dash away from the wall. Already prototyped, at a 1.3× power bonus; blasting up or down while stuck gives no launch. | Traversal. |
+| Blast downward while grounded | High jump. | Traversal. |
+| Dash or blast cancelled into an attack | Move past an enemy with the attack still resolving. | Aggressive movement and combat. |
+| Downward blast or strike onto an enemy | Bounce off the enemy and refresh the mobility ability used. | Vertical chains, boss platforms, group repositioning. |
+| Attack delivered during a dash-through | A cutting strike while moving through an enemy. | Aggression combined with mobility. |
 
 ### 3.2.6 Channelled Piercing Shot and Grapple-Rend
+Retained as a candidate for the grapple and tool layer rather than the weapon layer, since neither half of it is a weapon under the single-weapon system. Both halves need an equipment home before this can be scheduled.
+
 A specific ranged ability concept is a powerful line attack inspired by the idea of a piercing ultimate: the player must stand still and channel before releasing a projectile or beam that passes through multiple enemies. Moving during the channel cancels the cast and puts the ability on cooldown.
 
 The line attack applies a stack to every enemy it pierces. The grapple remains a single-target action and can attach to only one enemy at a time. When the player grapples a stacked enemy, a Rend-like effect can remove the stacks and deal damage.
 
 If the Rend damage kills its target, the grapple cooldown is immediately reset. This creates a satisfying opportunity to chain grapples between enemies. To prevent the reset loop from becoming too powerful, the piercing attack's damage may be deliberately low enough that the player is encouraged to channel for longer than would be comfortable in ordinary combat. Channel duration, interruption rules, stack limits, Rend damage, and reset conditions require balancing.
 
-### 3.2.7 Ranged and Magical Ability Design
-Ranged and magical abilities should offer more than direct projectile damage. Their roles can include precision damage, area damage, crowd control, setup, mobility, defence, sustained damage, and environmental interaction.
+### 3.2.7 Ranged and Magical Abilities
+Elemental and utility abilities no longer compete with weapons for the equipped slot, so they need their own equipment system before any of them is implemented. Their roles can include precision damage, area damage, crowd control, setup, mobility, defence, sustained damage, and environmental interaction.
 
-Candidate concepts include:
+Candidate concepts, pending that decision:
 - Fireball: an explosive skillshot suited to groups and potentially able to ignite environmental objects.
-- Frost: applies slow or freeze; the next attack from the other weapon consumes the effect for bonus or critical damage and removes the crowd control.
-- Lightning chain: jumps between nearby enemies. One possible interaction is a chance for blade attacks to trigger the chain; when triggered, the lightning ability enters cooldown to prevent repeated immediate activations.
+- Frost: applies slow or freeze. Its payoff previously required a second weapon to consume the effect; under the single-weapon system the consuming attack is simply the equipped weapon's next hit, which keeps the interaction and drops the second-item requirement.
+- Lightning chain: jumps between nearby enemies, entering cooldown after it triggers so a fast weapon cannot chain it endlessly. The gauntlets' high attack speed makes that limiter load-bearing.
 - Gravity orb: pulls enemies or objects toward a point, setting up area attacks or traps.
 - Rune mine: places a proximity-triggered trap that may be detonated remotely.
-- Shadow orb: provides teleportation to the orb's location.
-- Wind: creates a directional gust that can repel enemies, damage or disrupt nearby enemies, shield the player, and reflect incoming projectiles. Its offensive and defensive functions are promising, but its weapon-combination behaviour remains an open design problem.
-- Returning blade: damages along its outward and return paths. Catching it could reset its cooldown, rewarding positioning and timing. It is not yet clear whether it should be a one-handed ability, a two-handed weapon, or how it should combine with other abilities.
+- Shadow orb: provides teleportation to the orb's location, doubling as a mobility option.
+- Wind: a directional gust that repels enemies, disrupts nearby enemies, shields the player, and reflects incoming projectiles.
+- Returning blade: damages along its outward and return paths, with a catch that resets its cooldown. It sits awkwardly between weapon and ability under the single-weapon system and is unresolved.
+
+Also carried over from the previous roster, all of them now homeless in the same way:
+- **Grapple hook**: attaches to an environmental anchor or to one enemy at a time, pulling the player toward the target. It is the mobility half of several interactions in §3.2.5 and of the Grapple-Rend design in §3.2.6, so it is load-bearing for traversal, not just combat.
+- **Crossbow** and **spear or arrow launcher**: precise piercing projectiles, the spear embedding in enemies. These are the natural answers to the ranged gap in §3.2.3, if the answer to that question is "a ranged weapon belongs in the roster".
+- **Arcane orb**: a skillshot that bursts or leaves an effect where it lands.
+- **Ground rupture**: a directional ground attack or hazard that controls enemy positioning. The obvious candidate for a downward-strike or landing attack, which would otherwise be missing from the roster entirely.
+- **Blast**: now a movement ability only. It has no damage role in the weapon layer and is listed in §3.2.5 as mobility.
+
+The interactions among these abilities were previously expressed as weapon pairings: gravity orb pulling enemies into a fireball, a rune mine set inside a gravity field, a gust accelerating a projectile, a piercing shot stacking targets for a grapple. Those stay as design goals, but they now need an explicit rule for how two abilities interact rather than inheriting one from the dual-wield window system.
 
 Abilities should ideally have environmental uses as well as combat uses. Examples include lightning activating machinery, frost affecting water, gravity moving objects, and fire burning suitable barriers. These are possibilities to explore, not confirmed puzzle solutions.
 
 ### 3.2.8 Enemy and Combat Interactions
 Enemy interactions should reflect creature behaviour, ecosystem relationships, sensory adaptations, and weaknesses. Some enemies may detect the player through vibration, heat, bio-electric signals, or other senses rather than ordinary sight.
 
-Area-damage abilities should be effective against groups without automatically becoming the best choice against a single boss. Single-target combinations should have their own payoff. Bosses should not simply be immune to crowd-control or area effects; instead, the effects can have reduced duration, altered utility, or a different tactical purpose. For example, an area attack might build stagger, interrupt an action, expose a weak point, or damage armour even when its total damage is modest.
+Area-damage weapons should be effective against groups without automatically becoming the best choice against a single boss, and single-target weapons should keep their own payoff. Bosses should not simply be immune to crowd-control or area effects; instead, the effects can have reduced duration, altered utility, or a different tactical purpose. For example, an area attack might build stagger, interrupt an action, expose a weak point, or damage armour even when its total damage is modest.
 ## 3.3 Progression and Equipment
-Relics are discovered underground and can be equipped. Some have predefined slots; others are held. The combat loadout supports two held slots, corresponding to the player's two hands.
-- Two one-handed weapons or abilities can be equipped together to enable their combination.
-- A two-handed weapon occupies both hands and cannot be combined with another weapon or ability.
-- The selected pair of one-handed weapons is changed at resting spots. The commitment between resting spots makes loadout selection a meaningful decision.
-- A two-handed weapon provides its own complete moveset and defining mechanic rather than relying on a second item.
-- A forge master can upgrade certain relics using currency and specific resources, potentially improving existing effects or unlocking additional properties. Upgrade effects are not yet specified.
-- Non-combat relics may use separate equipment slots or systems; their exact relationship to the two held combat slots remains to be defined.
+**Weapon slot.** The player holds one weapon. It is changed at a resting spot (§3.2.2), so the loadout decision is made in safety and paid for in the field.
 
-Candidate held equipment includes:
-- Sword, blast weapon, grapple hook, spear or arrow launcher, crossbow, arcane orb, ground-rupture weapon, frost, lightning, wind, gravity orb, rune mine, shadow orb, and returning blade.
-- Two-handed candidates include combat gloves, fire spear, and war hammer.
-- Other relics and tools include helmet torch, monster wiki, sonar mapper, cloak, boots (speed, dash, wall sticking), mind reader, teleportation orbs, and inventory/map-related relics.
+**Weapon upgrades.** Every weapon stays relevant for the whole game by being upgraded rather than replaced. A forge master upgrades a weapon using currency and specific resources. Upgrade effects are not yet specified, but they follow one rule: they deepen the weapon's existing identity (§3.2.4).
+
+| Weapon | Direction its upgrades should take |
+| --- | --- |
+| Basic Sword | Damage, range, attack speed, and additional hits in the swing. The safe weapon should keep growing along ordinary axes. |
+| Pulse Gauntlets | Faster ramp, higher stack cap, slower decay, and rewards for reaching the cap. Upgrades should widen the aggression payoff, not remove the risk of losing stacks. |
+| Flame Glaive | Stronger or wider flame wave, and cheaper to trigger (every third hit becoming every second or fourth with a compensating change). |
+| War Hammer | Bigger or longer shockwave, more stagger, and reduced recovery after the heavy swing. |
+| Vampiric Blade | More health absorbed, less health consumed per swing, or a threshold below which swings stop costing health. |
+
+**Relics.** Relics are discovered underground and equipped in their own slots: helmet torch, monster wiki, sonar mapper, cloak, boots (speed, dash, wall sticking), mind reader, teleportation orbs, and inventory or map relics. They are separate from the weapon slot, and their slot structure is still to be defined.
+
+**Abilities.** The elemental and utility abilities in §3.2.7 no longer occupy a weapon slot. Whether they use relic slots, a separate ability system, or are folded into weapons and relics as effects is unresolved (§12.2), and it is the largest open structural question left in combat.
 
 Ability gating should allow newly acquired abilities to open previously inaccessible routes and secrets. Resources currently include gold, crystals, herbs, and possible elemental rocks or metal ore.
 ## 3.4 Puzzles and Challenges
@@ -323,7 +330,7 @@ Primordial-cell influence should not produce one uniform mutation style. Differe
 - Areas with strong primordial influence may have subtle audio signatures, subject to readability and accessibility testing.
 # 8. Technical Details
 ## 8.1 Engine and Tools
-Unity 2D. Specific plugins, packages, and production tools remain to be documented.
+Godot 4.4 (Forward Plus), GDScript. The project lives in `unearthed/`. Specific plugins, packages, and production tools remain to be documented; see `devnotes/DECISIONS.md` D-001.
 ## 8.2 Controls
 Input methods include keyboard/mouse and controller. The final control scheme for movement, combat, and abilities remains to be specified.
 ## 8.3 Performance
@@ -333,19 +340,27 @@ Target frame rate, supported platforms, resolution targets, and optimization goa
 - Sonar mapping and other information-revealing abilities.
 - Electromagnetic detection devices and representation of primordial-cell density.
 - Enemy sensing systems, including vibration, heat, and bio-electric detection.
-- Ability combination logic and responsive movement, including input buffering, interaction windows, precision windows, cooldowns, and fallback behaviour when a combination is mistimed.
-- Two-handed weapon handling, including exclusive use of both hands and weapon-specific mechanics such as hit chains, periodic attacks, and stack decay.
+- Weapon data model and switching: one equipped weapon, per-weapon cooldowns, hit counters, stack state, and a change point only at resting spots.
+- Weapon state machines that share one definition of "attack landed", since the gauntlets' ramp, the glaive's third-hit wave, the hammer's third-hit shockwave, and the vampiric blade's drain all need the same event.
+- Stack and ramp systems: attack-speed ramp curves, stack caps, time-based decay, decay-on-damage, and visible stack state on the weapon or player.
+- Third-hit passives: hit-counter ownership, whether a whiff advances the counter, and how counter state survives death, saving, and weapon switching.
+- Player-cost and player-gain attacks: the vampiric blade must not kill the player with its own cost, and health gain needs a cap or diminishing return to stop sustain loops.
+- Responsive movement, including input buffering, coyote and grace windows, cooldowns, and cancel rules.
 - Channelled ranged attacks, including stationary casting, interruption on movement, cooldown application, piercing collision, and per-enemy stack application.
-- Status-effect interactions, including Frost being consumed by the next attack from the other weapon and Lightning entering cooldown when triggered by another weapon.
+- Status-effect interactions, including Frost being consumed by the equipped weapon's next attack and Lightning entering cooldown once triggered.
 - Grapple-Rend interaction, including single-target attachment, stack consumption, kill-triggered grapple cooldown reset, and balance limits.
+- An interaction rule for abilities used together, replacing the one previously provided by the dual-wield window system.
 - Settlement NPC, quest, and branching decision systems.
 - Progressive restoration and presentation of the Lich King's frozen journal.
 # 9. Prototyping Plan
 ## 9.1 Current Progress
-- Movement.
-- Dash.
-- Blast.
-- Simple attack and damage.
+Prototypes of movement, dash, blast, and simple attack and damage exist from earlier work in a Unity
+project (`~/Desktop/GameDev/unity_projects/cave_prototype`, Unity 6000.0.37f1, a Tarodev-based
+controller extended with custom blast, dash, attack, and wall-stick states). None of it is inside the
+`unearthed/` Godot project, which currently contains no scenes or scripts. The plan is to port that
+controller rather than rewrite it: tunables, wall-stick/blast behaviour, and the tuning preset carry
+over, and the mechanics are then re-evaluated in Godot. See `devnotes/MOVEMENT.md` (plan),
+`devnotes/DECISIONS.md` D-003 and D-004, and `devnotes/TASKS.md`.
 ## 9.2 Next Steps
 - Prototype exploration in dark areas.
 - Compare cone lighting, spherical lighting, no-light exploration using bioluminescent elements, and sonar mapping.
@@ -357,19 +372,24 @@ Target frame rate, supported platforms, resolution targets, and optimization goa
 - Test a simple version of primordial-cell influence on an enemy, including range and energy limitations.
 - Prototype staged restoration of the Lich King's journal.
 - Test a former settlement inhabitant as a narrative boss encounter.
-- Build a small dual-wield prototype with two independent weapon inputs, sequential activation, an interaction window, and a more rewarding precision window.
-- Verify that combination identity is independent of activation order and that each weapon remains useful when used alone.
-- Prototype the channelled piercing shot and grapple-Rend sequence: multi-enemy stack application, one-target grapple attachment, stack consumption, kill-triggered grapple reset, and cancellation/cooldown when the player moves during channel.
-- Prototype Frost as a crowd-control effect consumed by the next attack from the other weapon, with bonus damage and immediate removal of the freeze/slow effect.
-- Prototype Lightning as a chain effect that can be triggered by blade attacks but enters cooldown after activation.
-- Prototype Wind's defensive functions separately (repel, projectile reflection, player shielding, nearby damage) before deciding how it combines with other weapons.
-- Test the returning blade's outward/return path and catch-to-reset timing, then decide whether it belongs in the one-handed or two-handed category.
-- Test the defining loops of the candidate two-handed weapons: glove hit-chain and stack decay, fire spear's every-third-hit wave, and hammer's every-third-hit knockback.
+- Test each mobility interaction from §3.2.5 with two different weapons equipped, to confirm traversal genuinely does not depend on the weapon choice.
+- Build the weapon layer around the Basic Sword first: one equipped weapon, one directional short-range area attack, an upgrade path, and hit feedback. This is where the weapon data model and the shared "attack landed" event get established, before any passive exists.
+- Then add the Pulse Gauntlets, the first weapon that needs real state: an attack-speed ramp, a stack cap, a 4–5 second decay timer, decay on taking damage, and visible stack state. If this fits cleanly on top of the sword's model, the model is right.
+- Verify that a third weapon (glaive or hammer) needs no new engine work, only new data. A weapon that forces a code change means the model is wrong.
+- Test whether a slow-to-fast ramp reads as a reward or simply goes unnoticed, and test the decay-on-damage rule specifically: losing stacks when hit can read as fair or as a double punishment.
+- Test the third-hit passives (glaive's directional flame wave, hammer's omnidirectional shockwave, vampiric blade's health drain and absorb) once the weapon layer is already proven by the sword and gauntlets. Both are the same counter, so they should be cheap.
+- Test the channelled piercing shot and grapple-Rend sequence: multi-enemy stack application, one-target grapple attachment, stack consumption, kill-triggered grapple reset, and cancellation/cooldown when the player moves during channel.
+- Prototype Frost as a crowd-control effect consumed by the equipped weapon's next attack, with bonus damage and immediate removal of the freeze or slow.
+- Prototype Lightning as a chain effect that can be triggered by weapon attacks but enters cooldown after activation; check it against the gauntlets' attack speed in particular.
+- Prototype Wind's defensive functions separately (repel, projectile reflection, player shielding, nearby damage) before deciding how it interacts with other abilities.
+- Test the returning blade's outward and return path and its catch-to-reset timing, then decide whether it is a weapon or an ability under the single-weapon system.
+- Decide and prototype how abilities interact with each other now that the dual-wield window no longer provides the rule.
 ## 9.4 Testing Goals
 - Player movement and combat responsiveness.
 - Readability and fairness of darkness-based exploration.
 - Clarity of enemy sensory behaviours.
-- Whether ability combinations feel useful and discoverable.
+- Whether each weapon plays differently enough to be a real choice, and whether any single weapon dominates.
+- Whether a weapon's defining mechanic is readable during a fight, and whether losing it (stacks, a reset counter) is legible rather than mysterious.
 - Whether the settlement feels safe without removing tension.
 - Whether lore is understandable when delivered in fragments.
 # 10. Obvious but Critical Elements
@@ -428,29 +448,39 @@ Target frame rate, supported platforms, resolution targets, and optimization goa
 - What is the child's curse, and how precisely does it connect to the Lich King and primordial cells?
 - What is the nature of the Stalker and the unexplained forcefield?
 - What are the game's final confrontation and possible endings?
-- What are the exact input-buffer and timing-window rules for dual-wield combinations?
-- Which one-handed weapons and abilities will make the final roster, and what are their exact base movesets?
-- Which two-handed weapons will be included, and how should their unique mechanics scale or reset?
+- Where does the Vampiric Blade come from, and what does its hunger cost the settlement's story?
+- Does the roster need a ranged weapon, or is range carried by abilities and relics? Every current weapon is melee.
+- How do the elemental and utility abilities get equipped now that they do not occupy a weapon slot?
+- How does each weapon's upgrade tree branch, and how far can one weapon be upgraded before it eclipses another?
+- What are the gauntlets' ramp curve, stack cap, and decay timing, and should losing stacks on damage be a hard reset or a partial loss?
+- Does a whiffed or blocked attack advance a third-hit counter? This decides how forgiving the glaive, hammer, and vampiric blade feel.
+- Should the gauntlets also lose stacks on a whiff, or only on time and damage?
+- What are the exact cooldown, damage, and range values that separate the five weapons in play, given that they are deliberately similar on paper?
+- What is the vampiric blade's cost per swing, its minimum health floor, and its cap on health gained?
+- How should two abilities interact with each other, now that the dual-wield window no longer defines it?
 - How long should the channelled piercing shot take, how many stacks can it apply, and what are its damage and cooldown values?
 - What is the exact Grapple-Rend damage formula, and under what conditions does a kill reset the grapple cooldown?
 - How long should Frost's slow or freeze last, and how much bonus damage should the consuming attack deal?
 - What is the Lightning chain's trigger chance, target limit, cooldown, and interaction with blade attacks?
 - How should Wind combine with other abilities, beyond its defensive and area-control functions?
-- Should the returning blade be a one-handed ability or a two-handed weapon, and what meaningful combinations can it support?
+- Is the returning blade a weapon of its own or an ability? As a weapon it competes with the sword for the same role; as an ability it needs the ability system above.
 - How should ranged and magical abilities interact with the environment and metroidvania progression?
 ## 12.3 References and Inspirations
 To be populated with games, films, books, visual references, and other inspirations.
 ## 12.4 Combat Design Principles and Status
-- Dual-wield combinations are intended to support combat and traversal, with independent hand inputs and sequential activation.
-- The selected one-handed pair is changed at resting spots; a two-handed weapon occupies both hands and cannot be combined.
-- Combination order should not change the identity of the resulting effect.
-- Basic execution should be accessible, while precise timing can reward mastery without being mandatory for progression.
-- One-handed weapons should be useful independently; combinations should create new interactions rather than simply stack damage.
-- Two-handed weapons should have a complete basic moveset and a distinctive self-contained mechanic.
-- Area damage should excel against groups, while single-target tools should retain a meaningful role against elites and bosses.
-- The channelled piercing shot, Grapple-Rend stacks, kill-triggered grapple reset, Frost consumption, Lightning proc/cooldown, and Wind defensive functions are current candidate mechanics discussed for the design.
-- Returning blade catch-to-reset and its equipment category remain unresolved.
-- The examples in this section are working concepts. Numerical values, exact animations, cooldowns, input windows, and final roster choices remain subject to prototyping.
+- The player equips one weapon at a time, changed only at resting spots. Dual-wielding was dropped: variety of choice is delivered by the weapon roster, and two slots multiplied the states to balance without adding a proportionate range of choice.
+- Basic execution stays accessible, while precise timing and positioning reward mastery without being mandatory for progression.
+- Every weapon is a complete kit: one reliable basic attack plus one defining mechanic, plus an upgrade path that deepens that mechanic rather than replacing it.
+- Every weapon must stay usable for the whole game, so power comes from upgrades rather than from finding a replacement.
+- Weapons are compared by role, not by total damage. Two weapons of similar power should feel different to use.
+- Mobility interactions are owned by the movement system, so they work with every weapon and traversal is never gated by a weapon choice.
+- Area-damage weapons excel against groups while single-target tools keep a meaningful role against elites and bosses.
+- The channelled piercing shot, Grapple-Rend stacks, kill-triggered grapple reset, Frost consumption, Lightning proc/cooldown, and Wind's defensive functions are candidate mechanics for the ability layer, which is now blocked on how abilities are equipped.
+- The mobility interactions formerly written as weapon combinations are current design direction and already partly implemented in the movement prototype.
+- Numerical values, animations, cooldowns, and final roster choices remain subject to prototyping.
 
-## 12.5 Notes
+## 12.5 Changelog
+- Dual-wield system replaced by the single-weapon system. The three candidate two-handed weapons became full roster entries (Pulse Gauntlets, Flame Glaive, War Hammer); Basic Sword and Vampiric Blade added. Weapon combinations moved to the mobility layer as interactions of the movement abilities. The former one-handed ability list moved to §3.2.7 as an unresolved ability layer.
+
+## 12.6 Notes
 This document consolidates the original GDD and the additional concepts discussed during its revision. Items explicitly marked as open questions are not finalized design decisions.
