@@ -49,6 +49,10 @@ var last_h := 0.0
 var coyote := 0.0
 var buffer := 0.0
 var ended_jump_early := false
+## The current ascent belongs to a vertical launch — a blast or a pogo — rather than to the jump
+## whose button was released, so the short-hop penalty must not be re-armed against it. Cleared
+## once the rise is over.
+var vertical_launch := false
 
 var dash_ready := true
 var dash_cd := 0.0
@@ -97,6 +101,7 @@ func copy_from(o: MovementCore) -> void:
 	coyote = o.coyote
 	buffer = o.buffer
 	ended_jump_early = o.ended_jump_early
+	vertical_launch = o.vertical_launch
 	dash_ready = o.dash_ready
 	dash_cd = o.dash_cd
 	dash_timer = o.dash_timer
@@ -161,6 +166,10 @@ func step(input: Frame, probes: Probes, s: PlayerStats, dt: float) -> void:
 		blast_ready = true
 		if grounded():
 			stamina = s.wall_stamina
+	# Once the body is no longer rising there is no ascent left to tax, and the next one will
+	# begin with its own verb's claim on it.
+	if vel.y >= 0.0:
+		vertical_launch = false
 
 ## Entry is gated on not rising, so a jump impulse is never cancelled by the floor probe
 ## on the frame it fires. Landing clears the early-release penalty. Vertical signs are
@@ -203,7 +212,8 @@ func _check_stick(probes: Probes, s: PlayerStats, dt: float) -> void:
 ## A released jump in ascent is a short hop: the fall penalty is armed, and clearing it
 ## on landing is what stops the penalty sticking to the next jump.
 func _handle_jump(input: Frame, s: PlayerStats) -> void:
-	if not stuck() and not grounded() and not input.jump_held and vel.y < 0.0:
+	if not stuck() and not grounded() and not input.jump_held and vel.y < 0.0 \
+			and not vertical_launch:
 		ended_jump_early = true
 	if buffer <= 0.0:
 		return
@@ -278,6 +288,7 @@ func _try_pogo(s: PlayerStats) -> void:
 	blast_timer = 0.0
 	vel.y = -pogo_power
 	ended_jump_early = false
+	vertical_launch = true
 	pogo_power = 0.0
 	events.append("pogo")
 
@@ -297,6 +308,13 @@ func _try_blast(s: PlayerStats) -> void:
 	if not blast_ready or blast_cd > 0.0:
 		return
 	dash_timer = 0.0  # a newer override replaces the live one (see `_handle_override`)
+	# A blast is a fresh vertical verb, so it sheds the short-hop penalty the way a pogo does.
+	# Without this, releasing jump a tenth of a second early leaves the penalty armed and the
+	# launch is fought by gravity ×3 the moment the 0.05 s blast window closes: a blast pressed
+	# on the way up rose full height, one at the apex rose far less, which players read as the
+	# blast "losing momentum". The launch already overwrites `vel.y`, so downward motion was
+	# never the cause — the leftover penalty was.
+	ended_jump_early = false
 	blast_dir = aim.normalized()  # `aim` already falls back to facing; never zero
 	if (blast_dir.x > 0.0 and stuck_side == 1) or (blast_dir.x < 0.0 and stuck_side == -1):
 		blast_mult = s.blast_wall_multiplier
@@ -307,4 +325,8 @@ func _try_blast(s: PlayerStats) -> void:
 	blast_timer = s.blast_duration
 	blast_cd = s.blast_duration + s.blast_cooldown
 	blast_ready = false
+	# A launch up or down owns the vertical axis, so the ascent from here on is the blast's and
+	# the jump's early-release penalty stops applying to it (see `vertical_launch`).
+	if absf(blast_dir.y) >= absf(blast_dir.x):
+		vertical_launch = true
 	events.append("blast")

@@ -205,3 +205,25 @@ func test_the_dummy_survives_a_lethal_hit() -> void:
 	dummy.take_damage(dummy.max_health * 2)
 	assert_eq(dummy.hp(), dummy.max_health, "a lethal hit refills it rather than killing it")
 	assert_true(dummy.visible, "and it stays on screen to be hit again")
+
+## The crawler is the arena's one moving target, and its patrol is the only thing in the build that
+## is neither movement nor damage, so it is checked here rather than in a unit: it has to stand on
+## real stone, walk a full leg of its run, stop at the end of it, and come back. The frame budget is
+## generous because the leg is 8 m at 2.2 m/s and the physics tick is the engine's, not this test's.
+func test_crawler_walks_its_patrol_and_turns_at_the_end() -> void:
+	await wait_physics_frames(30)
+	var crawler: EnemyCrawler = _arena.get_node("Crawler")
+	var visual: AnimatedSprite2D = crawler.get_node("Visuals")
+	var start := crawler.global_position.x
+	var rest_at := INF
+	for i in 420:
+		await wait_physics_frames(1)
+		if visual.animation == &"rest":
+			rest_at = crawler.global_position.x
+			break
+	assert_lt(crawler.global_position.x, start - 3.0, "it walked a leg of the patrol, not a twitch")
+	assert_lt(absf(rest_at - crawler.patrol.x), 1.0,
+			"and it rests at the end of the run, not mid-stride")
+	await wait_physics_frames(int(crawler.rest_time * 60.0) + 30)
+	assert_gt(crawler.global_position.x, rest_at + 0.5, "after the rest it walks back")
+	assert_false(visual.flip_h, "facing the other way when it comes back")

@@ -180,3 +180,38 @@ project reference (MOVEMENT.md §4).
   asserts the `hit` signal rather than a health drop (health can now legitimately return to
   full mid-test), plus `test_the_dummy_survives_a_lethal_hit`.
 - **Verified:** 41/41 green, including the user's new `attack` = R binding (no key clash).
+
+## 2026-12-15 — play-test 3: backdrop reads flat, blast height varies → fixed + retunes
+
+- **Reported:** background needs to parallax; backdrop indistinguishable from the platforms and
+  walls; bioluminescent orbs pop in and out; camera wants closer, run wants faster; a down-blast
+  after a jump climbs high early in the arc and much lower late in it.
+- **Diagnosed from rendered frames (`tools/capture.gd`) and tick-level traces, not from feel:**
+  - The only parallax layer (`spires`) was a ~4 m tile parked above the visible frame: the backdrop
+    was one static world-space quad. Its luma (24, σ 5) sat under the walked stone's (31, σ 9) —
+    the same material, at the same distance.
+  - **Blast height:** the launch already overwrites `vel.y`, so leftover downward momentum could
+    not be the cause — measured. The cause is `ended_jump_early`: a tapped jump arms the ×3
+    short-hop penalty, the penalty stayed armed (and was re-armed each tick while rising), so the
+    blast climbed it. Rise above the blast point: 4.34 m while jump was held, 2.47 m after release
+    — exactly the "first half high, second half low" report. Fix: a vertical blast or pogo sets
+    `vertical_launch`, which suppresses the penalty's re-arm for the ascent it owns. Rise is now
+    **4.34 m at every press time** (0–0.4 s into a tapped jump, past the apex included). The
+    user's suggested fix — cancel downward momentum — was already the behaviour; naming it here
+    so the wrong theory is not retried.
+- **Built:** `WorldVisuals.FarPlane` — far wall / hung ceiling silhouette / below-floor depth as
+  three hand-painted quads, each sliding at its own share of the camera (the `Parallax2D` repeat
+  lattice is phase-locked to an internal `screen_offset`, so tiling landed 585 m off-view). Far
+  plane then dimmed again after the first pass read too bright. `DepthPlane` adds falloff plus a
+  two-band contact halo per piece. Orbs now grow from a point to full and shrink back to one
+  (`scale_amount_curve`, flat-tangent points) and fade on a `Gradient` alpha ramp, fast in / slow
+  out. Zoom 32 → 48 (the next integer multiple of the
+  knight's 1/16 sprite scale, so its pixels stay an exact 3x upscale), `max_speed` 8 → 10 (a look decision taken with the numbers, to be re-judged
+  on the feel pass; MOVEMENT.md §1 updated to say so).
+- **Measured after:** walked stone 30–40 luma (σ 7–15) · far wall 26 (σ 7) · depth below the floor
+  line 11 — the floor line is now a 2.5:1 step, the ceiling reads as a roof. Two frames 18 m apart:
+  geometry slides the full 576 px, the far wall 259 px — the parallax is real. Orbs render at
+  several sizes and brightnesses in one frame (blobs from ~10 px to ~100 px, peak green 36–136),
+  i.e. the curves catch particles mid-birth and mid-death.
+- **Verified:** 43/43 (`test_down_blast_rises_the_same_whenever_it_is_pressed` is the regression),
+  capture renders clean at all three framings.

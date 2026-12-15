@@ -31,7 +31,7 @@ actually ran with. These are the numbers to port.
 
 | Parameter | Live value | Default in code | Notes |
 | --- | --- | --- | --- |
-| `MaxSpeed` | 8 u/s | 8 | Same |
+| `MaxSpeed` | 8 u/s | 8 | Same. **Ported preset re-tuned to 10** (play-test 2026-12-15: the port read slow at a closer camera) |
 | `Acceleration` | 120 | 120 | Same |
 | `GroundDeceleration` | 150 | 150 | Stops in 53 ms — snappy |
 | `AirDeceleration` | 150 | 150 | Full air braking, no drift |
@@ -58,7 +58,7 @@ Derived, not measured — arithmetic on the values above.
 | --- | --- |
 | Jump apex height | 4.68 u = **3.3× player height** (very high, Ori-like) |
 | Time to apex / total airtime | 0.28 s / ≈0.56 s |
-| Horizontal distance of a full jump | 4.5 u ≈ 3.2 player heights |
+| Horizontal distance of a full jump | 5.6 u at the ported preset's 10 u/s (4.5 u at the prototype's 8) |
 | Dash travel (28 u/s × 0.1 s) | 2.8 u = 2 player heights, cooldown 0.4 s |
 | Blast impulse travel (26 u/s × 0.05 s) | 1.3 u, cooldown 0.4 s |
 

@@ -34,6 +34,10 @@ The GDD's central unanswered question. Cheap to test, decides the visual identit
 
 - [ ] Dark test room; four lighting modes on a toggle key: helmet cone light, spherical light,
       bioluminescence-only, sonar-reveal
+      — *preconditions landed 2026-12-15: the arena is a lit cave with glow, bio-lights and a
+      parallax backdrop, and the lamp is currently a point light. `assets/textures/cone.png` is
+      generated and unused, waiting for this spike. See `ASSETS/biome_caverns.md` and the
+      `unearthed/tools/capture.gd` render harness, which M1 needs either way.*
 - [ ] 2D lights + normal maps on one wall/floor set, so cone-vs-sphere is judged on real shading
 - [ ] Sonar reveal prototype: expand-on-reveal, is it readable, does it cause discomfort
 - [ ] Report in `QA.md` comparing the four on: readability, tension, navigation-without-fear,

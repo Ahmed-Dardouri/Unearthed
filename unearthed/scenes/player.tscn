@@ -1,7 +1,10 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1"]
 [ext_resource type="Resource" path="res://resources/player_stats_default.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/player_visuals.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/player.png" id="4"]
+[ext_resource type="Script" path="res://scripts/helmet_light.gd" id="5"]
 
 ; Unity prototype capsule was 0.9 x 1.4 (read from the player prefab). Enlarged on
 ; 2026-12-13 play-test feedback: at 32 px/m the ported body reads small on screen.
@@ -12,6 +15,7 @@ size = Vector2(1.1, 1.7)
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 1
 collision_mask = 3
+light_mask = 3
 floor_max_angle = 0.785398
 floor_snap_length = 0.12
 script = ExtResource("1")
@@ -23,3 +27,22 @@ world_mask = 1
 [node name="Collision" type="CollisionShape2D" parent="."]
 position = Vector2(0, -0.85)
 shape = SubResource("RectangleShape2D_body")
+
+; Placeholder knight art (see player_visuals.gd). Cells are 64 px, feet on the cell bottom,
+; body on the cell centre line. Scale 1/16 is exactly 3 screen px per art px at the arena camera's
+; zoom 48, so the pixels stay crisp — and a centred 64 px cell needs `offset` y = -32
+; (half a cell, in cell px) to drop its bottom edge onto the node origin, where the controller
+; keeps the feet. The knight body then reads 2 m tall against a 1.7 m collision box: chunky,
+; which is fine for a placeholder and keeps the crisp scale.
+[node name="Visuals" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.0625, 0.0625)
+offset = Vector2(0, -32)
+script = ExtResource("3")
+atlas = ExtResource("4")
+
+; The helmet lamp (see helmet_light.gd). Chest height, aimed along `facing`. The arena's Ambient
+; CanvasModulate is what it is competing with: raise that to full white to see the level flat-lit.
+[node name="HelmetLight" type="Node2D" parent="."]
+position = Vector2(0, -0.85)
+script = ExtResource("5")

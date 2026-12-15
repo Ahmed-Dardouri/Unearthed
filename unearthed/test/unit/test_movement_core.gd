@@ -340,6 +340,54 @@ func test_blast_cancels_a_live_dash() -> void:
 	assert_eq(core.vel.y, -_stats.blast_speed, "and its launch owns the tick")
 	assert_eq(core.dash_timer, 0.0, "the dash hands over instead of overwriting it")
 
+## Play-test 2026-12-15, the "blast height is variable" half: a down-blast pressed after the jump
+## button was released rose much less than one pressed while it was still held, because the
+## short-hop penalty stayed armed and fought the launch. A blast is a fresh vertical verb, so it
+## sheds that penalty, and its own rise is then a constant — as much a property of the launch as the
+## dash's length is. One of these delays is pressed past the apex, so falling speed is present and
+## the blast cannot be the thing merely cancelling it.
+func test_down_blast_rises_the_same_whenever_it_is_pressed() -> void:
+	var rises: Array[float] = []
+	for delay in [0.0, 0.12, 0.24, 0.4]:
+		rises.append(_blast_rise(delay))
+	assert_almost_eq(rises.max(), rises.min(), 0.05,
+			"the same blast rises the same height at any point in the arc")
+	# Not merely self-consistent: the rise must clear the arc the launch alone implies, which is
+	# what the carried-over penalty used to deny it. (The held launch window puts the real rise
+	# above that floor; only the floor matters here, since it is what the bug fell short of.)
+	var arc := _stats.blast_speed * _stats.blast_speed / (2.0 * _stats.fall_acceleration)
+	assert_gt(rises.min(), arc, "the blast climbs at least its own v^2/2g, penalty or no penalty")
+
+## Apex height above the blast point, for a down-blast `delay` seconds into a *tapped* jump.
+func _blast_rise(delay: float) -> float:
+	var core := MovementCore.new()
+	_make_grounded(core)
+	var f := _idle_frame()
+	f.jump_down = true
+	core.step(f, _grounded_probes(), _stats, DT)
+	f.jump_down = false
+	f.jump_held = false  # a tap: from here the short-hop penalty is armed
+	var height := 0.0
+	var apex := 0.0
+	var at_blast := 0.0
+	var fired := false
+	var t := 0.0
+	for i in 60:
+		if not fired and t >= delay:  # one press, and the baseline is the height it fired from
+			f.blast_down = true
+			f.aim = Vector2(0, 1)
+			at_blast = height
+		core.step(f, _grounded_probes(false), _stats, DT)
+		height += -core.vel.y * DT
+		if f.blast_down:
+			f.blast_down = false
+			f.aim = Vector2.ZERO
+			fired = true
+		if fired:
+			apex = maxf(apex, height - at_blast)
+		t += DT
+	return apex
+
 ## Pogo: a queued bounce replaces the vertical axis only, so the sideways speed the player
 ## arrived with survives verbatim — the same rule the blast launch follows.
 func test_pogo_bounces_up_and_keeps_sideways_speed() -> void:

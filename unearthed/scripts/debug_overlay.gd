@@ -23,7 +23,7 @@ func _ready() -> void:
 	_player = get_node_or_null(player_path)
 	assert(_player != null, "debug_overlay needs a PlayerController")
 
-	# Line2D width is world units, not pixels: at 32 px/m a 3.0 line is wider than the
+	# Line2D width is world units, not pixels: a 3.0 line is wider than the player
 	# player. Ten percent of body height keeps the trail readable without hiding the path.
 	_trail = Line2D.new()
 	_trail.width = _player.body_size().y * 0.1

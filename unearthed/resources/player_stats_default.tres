@@ -1,13 +1,13 @@
-[gd_resource type="Resource" script_class="PlayerStats" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="PlayerStats" load_steps=2 format=3 uid="uid://bcxsivif1d7l1"]
 
-[ext_resource type="Script" path="res://scripts/player_stats.gd" id="1"]
+[ext_resource type="Script" uid="uid://c7h318rnxoqj2" path="res://scripts/player_stats.gd" id="1"]
 
 [resource]
 script = ExtResource("1")
 snap_input = true
 deadzone_h = 0.101
 deadzone_v = 0.183
-max_speed = 8.0
+max_speed = 10.0
 acceleration = 120.0
 ground_deceleration = 150.0
 air_deceleration = 150.0
@@ -32,8 +32,8 @@ blast_reach = 0.6
 wall_stamina = 4.0
 wall_slide_speed = 1.0
 attack_damage = 10
-attack_cooldown = 0.4
+attack_cooldown = 0.3
 attack_duration = 0.05
 attack_reach = 1.7
 attack_arc_degrees = 110.0
-attack_pogo_power = 26.0
+attack_pogo_power = 50.0

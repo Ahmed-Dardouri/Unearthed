@@ -83,17 +83,6 @@ func _physics_process(delta: float) -> void:
 	velocity = _core.vel
 	move_and_slide()
 
-## Greybox body: a box on the collision shape, plus an eye on the facing side so the
-## direction of the last input is readable while play-testing. `modulate` tints it for
-## hurt feedback, which is why the colour is written here rather than in the scene.
-func _draw() -> void:
-	var half := _shape.shape.get_rect().size * 0.5
-	var box := Rect2(_shape.position - half, half * 2.0)
-	draw_rect(box, Color(0.85, 0.85, 0.9), true)
-	draw_rect(box, Color(0, 0, 0, 0.5), false, 0.04)
-	var eye := Vector2(_core.facing * 0.22, _shape.position.y - 0.25)
-	draw_circle(eye, 0.09, Color(0.1, 0.1, 0.12))
-
 func _on_event(event: String) -> void:
 	match event:
 		"landed":
@@ -277,15 +266,18 @@ func take_damage(amount: int, _source: Node = null) -> void:
 func _die() -> void:
 	died.emit()
 	_respawning = true
-	visible = false
+	# Stays visible: the visuals script plays the death sheet through this window.
 	set_physics_process(false)
 	get_tree().create_timer(0.9).timeout.connect(_respawn)
 
 func _respawn() -> void:
 	global_position = _spawn
 	velocity = Vector2.ZERO
+	var faced := _core.facing  # a fresh core faces right; the corpse was facing where you died
 	_core = MovementCore.new()
 	_core.state = State.GROUNDED
+	_core.facing = faced
+	_core.last_h = faced
 	_core.stamina = stats.wall_stamina
 	_hp = max_health
 	_iframe = i_frames

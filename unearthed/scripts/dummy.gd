@@ -32,12 +32,17 @@ func take_damage(amount: int, source: Node = null) -> void:
 func hp() -> int:
 	return _hp
 
-## Draws its own collision box, so a scene that resizes the dummy (the arena's pogo post is
-## taller) cannot end up drawing a different target than the one you hit.
+## Draws its own art into its own collision box, so a scene that resizes the dummy (the arena's
+## pogo post is taller) cannot end up drawing a different target than the one you hit. The art is
+## stretched to the box rather than placed beside it, which is what keeps that true.
 func _draw() -> void:
 	var shape := get_node_or_null("DummyShape") as CollisionShape2D
 	var size := shape.shape.get_rect().size if shape != null else Vector2(0.9, 1.4)
 	var offset: Vector2 = shape.position if shape != null else Vector2(0, -0.7)
 	var box := Rect2(offset - size * 0.5, size)
-	draw_rect(box, Color(0.55, 0.3, 0.3), true)
-	draw_rect(box, Color(0, 0, 0, 0.4), false, 0.04)
+	var region: Rect2i = AssetRegions.PROPS.dummy
+	var at := AtlasTexture.new()
+	at.atlas = load("res://assets/atlas/props.png")
+	at.region = Rect2(region.position, region.size)
+	draw_texture_rect_region(at, box, Rect2(at.region.position, region.size))
+	draw_rect(box, Color(0, 0, 0, 0.25), false, 0.04)  # the box it really is, faintly

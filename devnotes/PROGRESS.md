@@ -4,7 +4,87 @@ Newest at the top. One entry per working session: what changed, what it proved, 
 
 ---
 
-## 2026-12-13 (latest 2) — Frontal attack arc, arena pogo target
+## 2026-12-15 — The greybox arena becomes a cave
+
+**Every visual except the player now exists**, and none of it is pixel art or a downloaded pack:
+`tools/gen_textures.py` paints the whole world with NumPy + Pillow (D-009). Laid masonry for climbed
+stone and a dimmer, bluer, coarser course set for the far wall; a moss-capped ledge strip with a
+broken underside; a near-black void quad so a pit reads as depth instead of a missing texture; one
+transparent parallax ridge with hanging fangs; eleven props (mushrooms, crystals, rubble, hanging
+strands, torches, a broken column, spikes); flagstone platforms; a 22-frame cave crawler. Manifest,
+sizes, pivots and the import-settings rationale are in `ASSETS/biome_caverns.md`.
+
+**Built:** `world_visuals.gd` reads the arena's own collider lists and paints geometry, decor and
+lights from them, so moving a platform takes its growth with it — decor is seeded from the piece's
+name and is deterministic. Props carry explicit metre heights (`PROP_METRES`) because a high-res
+atlas region's pixel size says nothing about how big the thing is: a mushroom drawn 192 px tall is
+6 m unless told otherwise. The crawler (`enemy_crawler.gd`, layer 4 for the same reason the dummy
+is) walks a patrol, rests at each end breathing with moving antennae, turns, walks back, and takes
+a swing. A `WorldEnvironment` adds glow so bio-luminescence blooms instead of sitting flat, and the
+helmet lamp is a point light that leans toward the player's facing.
+
+**Verified:** `run_tests.sh` 41/41. Rendered through the real renderer (`unearthed/tools/capture.gd`,
+no window manager on this box) and read the pixels: the crawler's patrol samples run
+`-22.0 rest → walk → -30.0 rest → flip → walk back`, so both rows of its atlas are proven live. Six
+bugs the render caught that static reading did not: an opaque parallax band erasing the backdrop
+behind it; non-periodic noise seaming the ridge at every tile edge; `AtlasTexture` without
+`filter_clip` shipping each prop inside an opaque box; the backdrop drawn with no UV rate, so a
+1024 px texture covered a kilometre and everything read as flat fog; the lamp cone's own fade
+killing it at the apex, where the lamp is; and a haze wash over the far wall flattening the depth
+stack it was meant to create.
+
+**Two real bugs, both found by running it and not by reading it.** The crawler's turnaround latch
+re-armed its own rest every frame once the body sat a centimetre past its bound, so `_dir` never
+flipped and gravity slid the enemy off the level west of the ramp — the new patrol test
+(`test_crawler_walks_its_patrol_and_turns_at_the_end`) pins it, and the fix is a clamp to the patrol
+span before `move_and_slide()`. And `rm -rf assets` to force a clean regeneration also deleted the
+*sourced* player atlas, which the generator does not build and which was untracked: unrecoverable
+from the import cache, rebuilt from `pixel_knight_source.zip` against the ledger in
+`ASSETS/player.md`. That rebuild is now `tools/pack_player.py`, so the atlas is derived data again
+rather than a one-off hand edit. Lesson recorded where it bites: `assets/` is not one directory —
+generated output and sourced art sit side by side in it.
+
+**Cost:** the generator is 700 lines of art direction expressed as constants, and it is the part of
+the build that cannot be reviewed by reading it — the capture harness is now a dependency of any
+art change, not a convenience. The lamp cone was cut rather than debugged: its shadow-map seam is a
+large share of the artefacts here, and cone-vs-sphere-vs-sonar is M1's own spike anyway
+(`cone.png` is generated and waiting).
+
+---
+
+## 2026-12-14 — Placeholder player art wired in
+
+**The greybox rectangle is gone.** The player now animates: idle, run, jump, fall, wall cling,
+attack swing, and a death dissolve. Art is lotus_garden's *Free Pixel Knight Animated Character*
+(itch.io, free commercial, hand-drawn — no AI, per the art strategy). Chosen over the CC0
+spritecanvas pack, which has the right move set but is AI-generated, and over Kenney/Pixel
+Adventure, whose free tiers have no attack anim. Source zip, license terms, and the exact
+frame→state map are logged in `ASSETS/player.md`; unused source frames stay in the zip, not the
+repo.
+
+**Built:** the pack's per-animation sheets were re-cut into frames, re-anchored (feet to cell
+bottom, body to cell centre — the source sheets bake their own jump arcs, which would have
+double-moved the knight), and re-packed as one 704×448 atlas, `player.png`. `player_visuals.gd`
+builds the `SpriteFrames` at runtime from the atlas and picks animations from
+`PlayerController.readout()` each frame — state-inferred, not signal-mirrored, so a missed
+transition self-heals; only the swing and death one-shots are signal-driven. The controller's
+`_draw()` box is deleted (the eye dot went with it), `_die()` keeps the body visible so the death
+sheet plays inside the 0.9 s respawn window, and respawn now preserves facing across the core
+reset.
+
+**Verified:** `run_tests.sh` 41/41. Ran the arena on-screen (X11 window capture): idle stands
+planted on the floor line, run cycle moves, jump arc reads at apex, the swing VFX and the knight
+sword-frame line up, facing flips left, and the death dissolve played through a pit death. Pixel
+crispness: scale 1/16 at zoom 32 = 2 screen px per art px, integer, no shimmer at nearest filter.
+
+**Cost:** ~90 lines + one atlas; zero engine-structure change. **Not verified:** dash/blast have
+no dedicated frames yet (the pack has none); hurt keeps using the modulate tint. The knight is
+*sized* 4 m cells / ~2 m body against a 1.7 m collision box — deliberately chunky, revisit if it
+bothers anyone while play-testing.
+
+---
+
+## 2026-12-13 (later) — Frontal attack arc, arena pogo target
 
 **Added.** Attack is now a visible **sector** instead of an invisible axis-aligned box: one
 point list (`_arc_points`) feeds both the `ConvexPolygonShape2D` hitbox and the drawn swing, so
@@ -32,7 +112,7 @@ look at it.
 
 ---
 
-## 2026-12-13 (latest) — Blast aim by priority, and a swallowed launch
+## 2026-12-13 — Blast aim by priority, and a swallowed launch
 
 **Changed, at the play-test's request.** Blast/attack aim is no longer press-ordered: it reads a
 fixed priority over the keys held, **down > up > left > right**, fallback facing (`MOVE_ACTIONS`
